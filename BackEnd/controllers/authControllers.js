@@ -1,6 +1,19 @@
 //imports
+import bcrypt from "bcrypt"
 
 //auth controllers util functions
+//sign up utils
+export async function hashPassword(password) //exported for unit test
+{
+    const saltRounds = 10;
+    return await bcrypt.hash(password, saltRounds);
+}
+
+//login utils
+async function comparePasswordWithHash(password,hash)
+{
+    return await bcrypt.compare(password, hash);
+}
 
 //controllers
 export function signUp(req,res)
