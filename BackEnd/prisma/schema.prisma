@@ -1,0 +1,125 @@
+//db client info 
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+//models
+
+model Users {
+  id Int @id @unique @default(autoincrement())
+  email String @unique
+  passwordHash String
+  fullName String
+  profilePictureLink String?
+  phoneNumber String?
+  dateOfBirth DateTime? @db.Date
+  address String?
+  city String?
+  country String?
+  isVerified Boolean @default(false)
+
+  otp OTPs[]
+  announcement Announcements[]
+  purcahseRequestSender PurchaseRequests[] @relation(name:"sender")
+  purchaseRequestSeller PurchaseRequests[] @relation(name:"seller")
+  soldBookBuyer SoldBooks[] @relation(name:"buyer")
+  soldBookSeller SoldBooks[] @relation(name:"seller")
+}
+
+enum OTPType {
+  emailVerification
+  emailChangement
+  passwordForget
+}
+
+model OTPs {
+  id Int @id @default(autoincrement())
+  userId Int
+  type OTPType
+  otp String @db.Char(8) @unique
+  expirationDate DateTime
+
+  user Users @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Books {
+  ISBN String @id @unique
+  title String
+  author String
+  publisher String?
+  description String?
+  publishDate String? @db.Char(4)
+  language String?
+  coverPictureLink String?
+
+  announcement Announcements[]
+}
+
+model Announcements {
+  id Int @id @default(autoincrement())
+  bookISBN String 
+  userId Int 
+  title String
+  author String
+  publisher String?
+  description String?
+  publishDate String? @db.Char(4)
+  language String?
+  coverPictureLink String?
+  state Int 
+  price Float
+  sellerMessage String?
+
+  book Books @relation(fields: [bookISBN], references: [ISBN])
+  user Users @relation(fields: [userId], references: [id], onDelete: Cascade)
+  announcementPicture AnnouncementPictures[]
+  purchaseRequest PurchaseRequests[]
+}
+
+model AnnouncementPictures {
+  id Int @id @default(autoincrement())
+  announcementId Int
+  AnnouncementPictureLink String 
+
+  announcement Announcements @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+}
+
+enum PurchaseRequestState {
+  pending
+  accepted
+  refused
+}
+
+model PurchaseRequests {
+  id Int @id @default(autoincrement())
+  senderId Int 
+  announcementId Int
+  sellerId Int
+  senderEmail String
+  senderPhoneNumber String
+  requestMessage String?
+  state PurchaseRequestState
+
+  sender Users @relation(name: "sender",fields: [senderId], references: [id], onDelete: Cascade)
+  seller Users @relation(name: "seller",fields: [sellerId], references: [id], onDelete: Cascade)
+  announcement Announcements @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+}
+
+model SoldBooks {
+  id Int @id @default(autoincrement())
+  bookISBN String  
+  buyerId Int
+  sellerId Int
+  title String
+  author String
+  price Float
+
+  buyer Users @relation(name: "buyer",fields: [buyerId], references: [id], onDelete: Cascade)
+  seller Users @relation(name: "seller",fields: [sellerId], references: [id], onDelete: Cascade)
+}
