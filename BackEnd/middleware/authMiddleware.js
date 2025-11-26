@@ -33,6 +33,7 @@ export function preventUserWithValidToken(req,res,next) //for sign up and login
     if (isTokenValid(req))
     {
         res.status(409).send({message:'you are already logged in'})
+        return;
     }
     else
     {

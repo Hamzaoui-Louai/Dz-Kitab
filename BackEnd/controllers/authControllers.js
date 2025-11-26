@@ -8,7 +8,10 @@ import prisma from "../prisma/prismaClient.js";
 export async function hashPassword(password) //exported for unit test
 {
     const saltRounds = 10;
-    return await bcrypt.hash(password, saltRounds);
+    console.time('hashFunction')
+    const passwordHash = await bcrypt.hash(password, saltRounds); 
+    console.timeEnd('hashFunction')
+    return passwordHash;
 }
 
 //login utils
@@ -19,9 +22,9 @@ async function PasswordMatchesHash(password,hash)
 
 async function findUserIdByEmail(email)
 {
-    const userId = await prisma.user.findUnique({
+    const userId = await prisma.users.findUnique({
         where: {
-            email : email
+            email : email 
         }
     })
     return userId
@@ -30,12 +33,13 @@ async function findUserIdByEmail(email)
 async function addUser(email,passwordHash,fullName)
 {
     try {
-        await prisma.user.create({
+        await prisma.users.create({
             data: {email:email, passwordHash:passwordHash, fullName:fullName}
         })
     }
-    catch
+    catch(error)
     {
+        console.log(error)
         throw {message : 'an error occured while creating the user'}
     }
 }
@@ -52,16 +56,15 @@ export async function signUp(req,res)
     */
     try
     {
-
         const signUpInfo = {
             email : req?.body?.email,
             password : req?.body?.password,
             fullName : req?.body?.fullName
         }
         
+        
         //will be added to valdiation function
         const signUpInfoHasNull = Object.values(signUpInfo).some(v => v == null);
-        
         if (signUpInfoHasNull) {
             res.status(400).json({ message: "Missing fields" });
             return
@@ -72,9 +75,9 @@ export async function signUp(req,res)
         if(await findUserIdByEmail(signUpInfo.email))
         {
             res.status(409).send({message:'user already exists'})
+            return
         }
-        
-        const passwordHash = hashPassword(signUpInfo.password)
+        const passwordHash = await hashPassword(signUpInfo.password)
         await addUser(signUpInfo.email,passwordHash,signUpInfo.fullName)        
     }
     catch (error)
