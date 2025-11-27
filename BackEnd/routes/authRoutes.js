@@ -1,10 +1,11 @@
 import { Router } from "express";
-import { signUp , confirmEmail , login } from "../controllers/authControllers";
+import { signUp , confirmEmail , login } from "../controllers/authControllers.js";
+import { preventUserWithValidToken } from "../middleware/authMiddleware.js";
 
 const router = Router();
 
-router.post("/signup",signUp);
-router.get("/confirmEmail",confirmEmail);
-router.post("/login",login);
+router.post("/signup",preventUserWithValidToken,signUp);
+router.get("/confirmEmail",preventUserWithValidToken,confirmEmail);
+router.post("/login",preventUserWithValidToken,login);
 
 export default router;
