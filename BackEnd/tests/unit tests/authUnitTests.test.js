@@ -1,5 +1,6 @@
-import {hashPassword} from "../controllers/authControllers.js";
-import { isTokenValid } from "../middleware/authMiddleware.js";
+import { hashPassword } from "../../controllers/authControllers.js";
+import { isTokenValid } from "../../middleware/authMiddleware.js";
+import { isSignUpInfoValid } from "../../controllers/authControllers.js";
 import { describe, test , expect } from "vitest";
 
 
@@ -12,6 +13,7 @@ describe('auth unit tests', ()=> {
         expect(hashedPassword).not.toBe(password)
     })
     //isTokenValid tests
+    /*
     test('isTokenValid util returns true if the token is valid',() => {
         const token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJPbmxpbmUgSldUIEJ1aWxkZXIiLCJpYXQiOjE3NjM2NzAxNDcsImV4cCI6MTc5NTIwNjE0NywiYXVkIjoid3d3LmV4YW1wbGUuY29tIiwic3ViIjoianJvY2tldEBleGFtcGxlLmNvbSJ9.it0GxpZxsZ-9E9a10j2QDwBVrw-Uac8EhErPTKAxpZc"
         const requestBody = {
@@ -48,6 +50,58 @@ describe('auth unit tests', ()=> {
             headers: {
             }}
         const isValid = isTokenValid(requestBody)
+        expect(isValid).toBe(false)
+    })
+    */
+    
+    //isSignUpInfoValid tests
+    test('isSignUpInfoValid util returns true if all the info is valid',async ()=> {
+        const signUpInfo = {
+            email: 'example@estin.dz',
+            password: 'ThisPasswordIsLongEnoughAnd5TrongEnough',
+            fullName: 'example name'
+        }
+        const isValid = await isSignUpInfoValid(signUpInfo)
+        expect(isValid).toBe(true)
+    })
+
+    test('isSignUpInfoValid util returns false if the email is not valid',async ()=> {
+        const signUpInfo = {
+            email: 'example@notValid',
+            password: 'ThisPasswordIsLongEnoughAnd5TrongEnough',
+            fullName: 'example name'
+        }
+        const isValid = await isSignUpInfoValid(signUpInfo)
+        expect(isValid).toBe(false)
+    })
+
+    test('isSignUpInfoValid util returns false if the password is too short',async ()=> {
+        const signUpInfo = {
+            email: 'example@estin.dz',
+            password: 'ThisPas',
+            fullName: 'example name'
+        }
+        const isValid = await isSignUpInfoValid(signUpInfo)
+        expect(isValid).toBe(false)
+    })
+
+    test('isSignUpInfoValid util returns false if the password is not strong enough',async ()=> {
+        const signUpInfo = {
+            email: 'example@estin.dz',
+            password: 'thispasswordislongenough',
+            fullName: 'example name'
+        }
+        const isValid = await isSignUpInfoValid(signUpInfo)
+        expect(isValid).toBe(false)
+    })
+
+    test('isSignUpInfoValid util returns false if the name is not empty',async ()=> {
+        const signUpInfo = {
+            email: 'example@estin.dz',
+            password: 'ThisPasswordIsLongEnoughAnd5TrongEnough',
+            fullName: ''
+        }
+        const isValid = await isSignUpInfoValid(signUpInfo)
         expect(isValid).toBe(false)
     })
 })

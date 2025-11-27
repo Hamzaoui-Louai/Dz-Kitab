@@ -1,5 +1,6 @@
 //imports
 import bcrypt from "bcrypt"
+import * as z from "zod"
 
 import prisma from "../prisma/prismaClient.js";
 
@@ -12,6 +13,41 @@ export async function hashPassword(password) //exported for unit test
     const passwordHash = await bcrypt.hash(password, saltRounds); 
     console.timeEnd('hashFunction')
     return passwordHash;
+}
+
+export async function isSignUpInfoValid(signUpInfo)
+{
+    const signUpInfoSchema = z.object({
+        email: z.email(),
+        password: z.string().min(8).regex(/^(?=.*[a-z])(?=.*[A-Z]).*$/),
+        fullName: z.string().min(1)
+    })
+    try{
+        signUpInfoSchema.parse({
+            email: signUpInfo?.email,
+            password: signUpInfo?.password,
+            fullName: signUpInfo?.fullName
+        })
+        return true;
+    }
+    catch (err)
+    {
+        return false;
+    }
+}
+
+async function addUser(email,passwordHash,fullName)
+{
+    try {
+        await prisma.users.create({
+            data: {email:email, passwordHash:passwordHash, fullName:fullName}
+        })
+    }
+    catch(error)
+    {
+        console.log(error)
+        throw {message : 'an error occured while creating the user'}
+    }
 }
 
 //login utils
@@ -30,28 +66,15 @@ async function findUserIdByEmail(email)
     return userId
 }
 
-async function addUser(email,passwordHash,fullName)
-{
-    try {
-        await prisma.users.create({
-            data: {email:email, passwordHash:passwordHash, fullName:fullName}
-        })
-    }
-    catch(error)
-    {
-        console.log(error)
-        throw {message : 'an error occured while creating the user'}
-    }
-}
-
 //controllers
 export async function signUp(req,res)
 {
     /*
-    * - validate the diffrent fields
-    * - confirm the user doesn't already exist
-    * - hash the password
-    * - add the user to the data base
+    * - recover the data from the request body ✅
+    * - validate the diffrent fields ✅
+    * - confirm the user doesn't already exist ✅
+    * - hash the password ✅
+    * - add the user to the data base ✅
     * - send verification email with hashed OTP
     */
     try
@@ -62,16 +85,10 @@ export async function signUp(req,res)
             fullName : req?.body?.fullName
         }
         
-        
-        //will be added to valdiation function
-        const signUpInfoHasNull = Object.values(signUpInfo).some(v => v == null);
-        if (signUpInfoHasNull) {
-            res.status(400).json({ message: "Missing fields" });
-            return
-        }
-        /****************************************************************************/
-        
-        
+        if(!isSignUpInfoValid(signUpInfo))
+        {
+            res.status(400).send({message: 'invalid fields'})
+        }       
         if(await findUserIdByEmail(signUpInfo.email))
         {
             res.status(409).send({message:'user already exists'})
