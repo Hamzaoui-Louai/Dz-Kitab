@@ -18,7 +18,7 @@ export async function hashPassword(password) //exported for unit test
 export async function isSignUpInfoValid(signUpInfo)
 {
     const signUpInfoSchema = z.object({
-        email: z.email(),
+        email: z.string().min(5).regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/),
         password: z.string().min(8).regex(/^(?=.*[a-z])(?=.*[A-Z]).*$/),
         fullName: z.string().min(1)
     })
@@ -75,7 +75,7 @@ export async function signUp(req,res)
     * - confirm the user doesn't already exist ✅
     * - hash the password ✅
     * - add the user to the data base ✅
-    * - send verification email with hashed OTP
+    * - send verification email with hashed OTP ❓
     */
     try
     {
@@ -84,18 +84,23 @@ export async function signUp(req,res)
             password : req?.body?.password,
             fullName : req?.body?.fullName
         }
-        
-        if(!isSignUpInfoValid(signUpInfo))
+        console.log(isSignUpInfoValid(signUpInfo))
+
+        if(! await isSignUpInfoValid(signUpInfo))
         {
+            console.log('inside validation')
             res.status(400).send({message: 'invalid fields'})
-        }       
+            return
+        }  
+        console.log('after validation')     
         if(await findUserIdByEmail(signUpInfo.email))
         {
             res.status(409).send({message:'user already exists'})
             return
         }
         const passwordHash = await hashPassword(signUpInfo.password)
-        await addUser(signUpInfo.email,passwordHash,signUpInfo.fullName)        
+        await addUser(signUpInfo.email,passwordHash,signUpInfo.fullName)      
+        res.status(201).send({message:'user added successfully\n check your email to confirm your account \n the link will expire in 5 minutes'})
     }
     catch (error)
     {

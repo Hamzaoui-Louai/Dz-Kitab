@@ -57,7 +57,7 @@ describe('auth unit tests', ()=> {
     //isSignUpInfoValid tests
     test('isSignUpInfoValid util returns true if all the info is valid',async ()=> {
         const signUpInfo = {
-            email: 'example@estin.dz',
+            email: 'l_hamzaoui@estin.dz',
             password: 'ThisPasswordIsLongEnoughAnd5TrongEnough',
             fullName: 'example name'
         }
@@ -68,6 +68,16 @@ describe('auth unit tests', ()=> {
     test('isSignUpInfoValid util returns false if the email is not valid',async ()=> {
         const signUpInfo = {
             email: 'example@notValid',
+            password: 'ThisPasswordIsLongEnoughAnd5TrongEnough',
+            fullName: 'example name'
+        }
+        const isValid = await isSignUpInfoValid(signUpInfo)
+        expect(isValid).toBe(false)
+    })
+
+    test('isSignUpInfoValid util returns false if the email is empty',async ()=> {
+        const signUpInfo = {
+            email: '',
             password: 'ThisPasswordIsLongEnoughAnd5TrongEnough',
             fullName: 'example name'
         }
