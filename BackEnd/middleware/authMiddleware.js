@@ -7,8 +7,10 @@ export function isTokenValid(req)
 {
     //check if the authorization header exists -> check if the token exists -> invalidate the token 
     const header = req?.headers['authorization']
+    console.log(header)
     const token = header?.split(' ')[1]
-    if(!header || !token)
+    console.log(token)
+    if(header && token)
     {
         try 
         {
@@ -28,6 +30,14 @@ export function isTokenValid(req)
     }
 } 
 
+function getTokenData(req)
+{
+    const header = req?.headers['authorization']
+    const token = header?.split(' ')[1]
+    const data = jwt.decode(token)
+    return data;
+}
+
 export function preventUserWithValidToken(req,res,next) //for sign up and login
 {
     if (isTokenValid(req))
@@ -43,5 +53,19 @@ export function preventUserWithValidToken(req,res,next) //for sign up and login
 
 export function getUserIdByToken(req,res,next)
 {
-    
+    if(! isTokenValid(req))
+    {
+        res.status(401).send({message:"your token is invalid or expired"})
+        return
+    }
+    const tokenData = getTokenData(req)
+    const tokenUserId = tokenData?.userId
+    if(! tokenUserId)
+    {
+        res.status(401).send({message:"your token is missing fields"})
+        return
+    }
+    req.tokenUserId = tokenUserId
+    console.log(tokenUserId)
+    next()
 }

@@ -4,6 +4,8 @@ import dotenv from 'dotenv';
 
 import prisma from "../prisma/prismaClient.js";
 
+import {findUserIdByEmail} from "../controllers/authControllers.js"
+
 dotenv.config();
 
 function generateOtp(length = 8) {
@@ -36,7 +38,7 @@ async function removeExpiredOtps() {
 
     await prisma.oTPs.deleteMany({
         where: {
-            expiresAt: {
+            expirationDate: {
                 lt: now, 
             },
     },
@@ -72,7 +74,16 @@ function sendEmail(recipient,subject,htmlBody)
     });
 }
 
-async function sendVerificationEmail(email,userId)
+export async function findUserInfoByUserId(userId){
+    const user = await prisma.users.findUnique({
+        where: {
+            id : userId
+        }
+    })
+    return user
+}
+
+export async function sendVerificationEmail(email,userId)
 {
 /*
     * - generate verification otp 
@@ -122,4 +133,19 @@ async function sendVerificationEmail(email,userId)
     sendEmail(email,mailSubject,mailHtmlTemplate)
     await storeNewOtp(otp,userId,'emailVerification')
     await removeExpiredOtps()
+}
+
+//for testing only !!!
+export async function getUserLatestVerificationOtp(email)
+{
+    const userId = await findUserIdByEmail(email)
+    const otp = await prisma.oTPs.findFirst({
+        where: {
+            userId: userId, 
+            type:'emailVerification'
+        },
+        orderBy: {
+            expirationDate: 'desc',
+        },
+    });
 }
