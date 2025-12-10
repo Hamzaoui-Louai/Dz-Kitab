@@ -12,10 +12,13 @@ app.use(express.json())
 
 app.use('/api/auth',authRouter)
 
+//catching invalid routes and http methods 
 function catchInvalidRouteOrHttpMethod(req,res)
 {
     res.status(404).send({message:'invalid url or http method'})
 }
+
+app.use(catchInvalidRouteOrHttpMethod)
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
