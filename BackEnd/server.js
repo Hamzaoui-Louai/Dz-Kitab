@@ -1,7 +1,9 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import authRouter from './routes/authRoutes.js'
-import { getUserIdByToken } from './middleware/authMiddleware.js';
+import announcementRouter from './routes/announcementRoutes.js'
+import { uploadNewImage } from './utils/picturesUtils.js';
+import { uploadPfpMiddleware } from './middleware/picturesMiddleware.js';
 
 dotenv.config();
 
@@ -11,6 +13,8 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json())
 
 app.use('/api/auth',authRouter)
+
+app.use('/api/announcement',announcementRouter)
 
 //catching invalid routes and http methods 
 function catchInvalidRouteOrHttpMethod(req,res)

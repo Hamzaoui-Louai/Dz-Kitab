@@ -9,7 +9,7 @@ the input tag for this should look smt like
 */
 
 //Upload pfp
-export function uploadPfp(req, res, next) {
+export function uploadPfpMiddleware(req, res, next) {
     const storage = multer.memoryStorage();
     const upload = multer({
         storage,
@@ -35,7 +35,7 @@ the input tag for this should look smt like
 */
 
 //Upload announcement pictures
-export function uploadAnnouncementPictures(req, res, next) {
+export function uploadAnnouncementPicturesMiddleware(req, res, next) {
     const storage = multer.memoryStorage();
     const upload = multer({
         storage,

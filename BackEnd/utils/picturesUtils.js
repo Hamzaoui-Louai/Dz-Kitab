@@ -14,7 +14,7 @@ dotenv.config();
     
 
 //upload a picture
-export async function uploadImage(imageBuffer,uploadSettings)
+async function uploadImage(imageBuffer,uploadSettings)
 {
     return new Promise((resolve, reject) => {
         const uploadStream = cloudinary.uploader.upload_stream(
@@ -33,7 +33,8 @@ export async function uploadImage(imageBuffer,uploadSettings)
 export async function uploadNewImage(imageBuffer) {
     try
     {
-        await uploadImage(imageBuffer,{ folder: "Dz-Kitab" })
+        const result = await uploadImage(imageBuffer,{ folder: "Dz-Kitab" })
+        return result;
     }
     catch(error)
     {
@@ -46,7 +47,8 @@ export async function uploadNewImage(imageBuffer) {
 export async function modifyImage(imageBuffer,imagePublicId) {
     try
     {
-        await uploadImage(imageBuffer,{ folder: "Dz-Kitab" ,public_id: imagePublicId, overwrite: true})
+        const result = await uploadImage(imageBuffer,{ folder: "Dz-Kitab" ,public_id: imagePublicId, overwrite: true})
+        return result;
     }
     catch(error)
     {
@@ -60,7 +62,7 @@ export async function deleteImage(imagePublicId) {
     return new Promise((resolve, reject) => {
         cloudinary.uploader.destroy(imagePublicId, (error, result) => {
             if (error) return reject(error);
-            resolve(result); // result will include { result: 'ok' } if deleted
+            resolve(result);
         });
     });
 }
