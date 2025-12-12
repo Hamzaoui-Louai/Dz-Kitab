@@ -7,9 +7,7 @@ export function isTokenValid(req)
 {
     //check if the authorization header exists -> check if the token exists -> invalidate the token 
     const header = req?.headers['authorization']
-    console.log(header)
     const token = header?.split(' ')[1]
-    console.log(token)
     if(header && token)
     {
         try 
