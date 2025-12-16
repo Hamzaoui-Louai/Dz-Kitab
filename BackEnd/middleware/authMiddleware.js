@@ -1,0 +1,47 @@
+import jwt from 'jsonwebtoken';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+export function isTokenValid(req)
+{
+    //check if the authorization header exists -> check if the token exists -> invalidate the token 
+    const header = req?.headers['authorization']
+    const token = header?.split(' ')[1]
+    if(!header || !token)
+    {
+        try 
+        {
+            if(jwt.verify(token,process.env.JWT_SECRET))
+            {
+                return true
+            }
+        }
+        catch
+        {
+            return false
+        }
+    }
+    else
+    {
+        return false
+    }
+} 
+
+export function preventUserWithValidToken(req,res,next) //for sign up and login
+{
+    if (isTokenValid(req))
+    {
+        res.status(409).send({message:'you are already logged in'})
+        return;
+    }
+    else
+    {
+        next();
+    }
+}
+
+export function getUserIdByToken(req,res,next)
+{
+    
+}
