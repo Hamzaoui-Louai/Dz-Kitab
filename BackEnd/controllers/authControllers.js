@@ -1,14 +1,17 @@
 //imports
 import bcrypt from "bcrypt"
+
 import * as z from "zod"
 
 import prisma from "../prisma/prismaClient.js";
+=
 
 //auth controllers util functions
 //sign up utils
 export async function hashPassword(password) //exported for unit test
 {
     const saltRounds = 10;
+
     console.time('hashFunction')
     const passwordHash = await bcrypt.hash(password, saltRounds); 
     console.timeEnd('hashFunction')
@@ -52,9 +55,17 @@ async function addUser(email,passwordHash,fullName)
 
 //login utils
 async function PasswordMatchesHash(password,hash)
+
+    return await bcrypt.hash(password, saltRounds);
+}
+
+//login utils
+async function comparePasswordWithHash(password,hash)
+
 {
     return await bcrypt.compare(password, hash);
 }
+
 
 async function findUserIdByEmail(email)
 {
@@ -102,6 +113,19 @@ export async function signUp(req,res)
         console.log(error)
         res.status(500).send({message:'something went wrong , please try again'})
     }
+
+//controllers
+export function signUp(req,res)
+{
+    /*
+    * - confirm the request has no token attached
+    * - validate the diffrent fields
+    * - confirm the user doesn't already exist
+    * - hash the password
+    * - add the user to the data base
+    * - send verification email with hashed OTP
+    */
+
 }
 
 export function confirmEmail(req,res)
@@ -115,9 +139,3 @@ export function confirmEmail(req,res)
 export function login(req,res)
 {
     /*
-    * - check if user is verified
-    * - validate mail with password
-    * - generate jwt
-    * - send back jwt
-    */
-}
