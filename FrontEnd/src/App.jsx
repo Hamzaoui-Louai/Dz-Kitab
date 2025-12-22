@@ -1,3 +1,9 @@
+
+
+
+
+
+
 import Login from "./pages/login";
 import LandingPage from "./pages/landingPage";
 import SignUp from "./pages/signup";
@@ -32,3 +38,4 @@ function App() {
 }
 
 export default App;
+

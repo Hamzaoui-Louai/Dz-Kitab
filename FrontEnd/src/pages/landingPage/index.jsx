@@ -1,8 +1,13 @@
-import React from 'react'
+import React from "react";
 
- const LandingPage = () => {
+import { Hero } from "../../components/Hero";
+
+const LandingPage = () => {
   return (
-    <div>landingPage</div>
-  )
-}
-export default LandingPage
+    <div>
+      {" "}
+      <Hero />
+    </div>
+  );
+};
+export default LandingPage;
