@@ -1,15 +1,28 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import authRouter from './routes/authRoutes.js'
+import announcementRouter from './routes/announcementRoutes.js'
+import { uploadNewImage } from './utils/picturesUtils.js';
+import { uploadPfpMiddleware } from './middleware/picturesMiddleware.js';
 
 dotenv.config();
 
-const app = express();
+export const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json())
 
 app.use('/api/auth',authRouter)
+
+app.use('/api/announcement',announcementRouter)
+
+//catching invalid routes and http methods 
+function catchInvalidRouteOrHttpMethod(req,res)
+{
+    res.status(404).send({message:'invalid url or http method'})
+}
+
+app.use(catchInvalidRouteOrHttpMethod)
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
