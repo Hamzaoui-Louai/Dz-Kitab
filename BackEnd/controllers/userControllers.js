@@ -17,14 +17,14 @@ const updateEmailSchema = z.object({
   email: z.string().email("Invalid email"),
 });
 
-// Helper to extract Cloudinary public_id from URL
+//extract Cloudinary public_id from URL
 function extractCloudinaryPublicId(url) {
   if (!url) return null;
   const match = url.match(/\/upload\/(?:v\d+\/)?(.+?)\.(?:jpg|jpeg|png|gif|webp)/i);
   return match ? match[1] : null;
 }
 
-// ===== READ =====
+//READ
 export async function getAllUserInfo(req, res) {
   try {
     const user = await prisma.users.findUnique({
@@ -67,7 +67,7 @@ export async function getUserPfp(req, res) {
   }
 }
 
-// ===== UPDATE =====
+//UPDATE
 export async function editUserInfo(req, res) {
   try {
     const parsed = updateInfoSchema.safeParse(req.body);
@@ -156,7 +156,7 @@ export async function editUserPfp(req, res) {
   }
 }
 
-// ===== DELETE =====
+//DELETE
 export async function deleteUser(req, res) {
   try {
     const user = await prisma.users.findUnique({
@@ -164,17 +164,12 @@ export async function deleteUser(req, res) {
       select: { profilePicturePublicId: true },
     });
     if (!user) return res.status(404).json({ message: "User not found" });
-
-    // Fetch announcement pictures for cleanup (cascades handle DB relations)
     const announcementPics = await prisma.announcementPictures.findMany({
       where: { announcement: { userId: req.tokenUserId } },
       select: { announcementPicturePublicId: true },
     });
 
-    // Delete user (Prisma cascades handle related DB records)
     await prisma.users.delete({ where: { id: req.tokenUserId } });
-
-    // Cleanup Cloudinary (async, non-blocking)
     if (user.profilePicturePublicId) {
       cloudinary.uploader.destroy(user.profilePicturePublicId).catch((err) => {
         console.warn("Failed to delete user PFP:", err.message);
