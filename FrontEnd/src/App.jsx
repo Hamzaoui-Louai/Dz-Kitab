@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import Login from "./pages/login";
 import LandingPage from "./pages/landingPage";
 import SignUp from "./pages/signup";
@@ -15,6 +9,7 @@ import EmailAndPassword from "./pages/email&Password";
 import Confidentiality from "./pages/confidentiality";
 import HelpCenter from "./pages/helpcenter";
 import Security from "./pages/security";
+import Announcements from "./pages/announcements";
 function App() {
   return (
     <>
@@ -30,6 +25,7 @@ function App() {
             <Route path="confidentiality" element={<Confidentiality />} />
             <Route path="helpcenter" element={<HelpCenter />} />
             <Route path="security" element={<Security />} />
+            <Route path="announcements" element={<Announcements />} />
           </Route>
         </Routes>
       </Router>
@@ -38,4 +34,3 @@ function App() {
 }
 
 export default App;
-

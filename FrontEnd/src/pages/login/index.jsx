@@ -8,7 +8,6 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 "),
@@ -30,7 +29,7 @@ const Login = () => {
 
   return (
     <div
-      className="min-h-screen bg-cover bg-center flex items-center justify-center pt-20"
+      className="min-h-screen bg-cover bg-center flex items-center justify-center  py-20"
       style={{ backgroundImage: `url(${bg})` }}
     >
       <div
@@ -44,7 +43,6 @@ const Login = () => {
         <div className="w-[50%] bg-white rounded-[30px] p-12 flex flex-col items-center justify-center text-center">
           <h1 className="text-3xl font-bold mb-8">Welcome back !!</h1>
 
-        
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-[90%]">
             <button
               type="button"
@@ -70,7 +68,6 @@ const Login = () => {
               Continue with Twitter
             </button>
 
-            
             <p className="text-red-500 text-left h-[5px]">
               {errors.email?.message}
             </p>
