@@ -2,6 +2,7 @@ import React from "react";
 import announce from "../../assets/announce.png";
 import { useState } from "react";
 import cover from "../../assets/book.png";
+import { Link } from "react-router-dom";
 const Discover = () => {
   return (
     <section className="relative w-full overflow-hidden ">
@@ -127,12 +128,30 @@ const Filters = () => {
 
 const BookCard = ({ book }) => (
   <div className="text-center">
-    <div className=" rounded-xl  hover:shadow-md ">
-      <img src={cover} alt={book.title} className="cover" />
+    <div className="relative rounded-xl shadow-2xl hover:shadow-md overflow-hidden group">
+      <img
+        src={cover}
+        alt={book.title}
+        className="w-full h-full object-cover"
+      />
+
+      <div
+        className="absolute inset-0 bg-black/60 
+                   opacity-0 group-hover:opacity-100
+                   transition-opacity duration-300
+                   flex items-center justify-center"
+      >
+        <Link
+          to="/bookdetails"
+          className="text-white text-sm font-semibold tracking-wide"
+        >
+          See details
+        </Link>
+      </div>
     </div>
 
     <h3 className="mt-3 font-semibold text-sm truncate">{book.title}</h3>
-    <p className="text-xs ">{book.author}</p>
+    <p className="text-xs">{book.author}</p>
     <p className="mt-1 text-sm font-medium">{book.price}</p>
   </div>
 );

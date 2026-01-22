@@ -10,6 +10,7 @@ import Confidentiality from "./pages/confidentiality";
 import HelpCenter from "./pages/helpcenter";
 import Security from "./pages/security";
 import Announcements from "./pages/announcements";
+import BookDetails from "./pages/bookDetails";
 function App() {
   return (
     <>
@@ -26,6 +27,7 @@ function App() {
             <Route path="helpcenter" element={<HelpCenter />} />
             <Route path="security" element={<Security />} />
             <Route path="announcements" element={<Announcements />} />
+            <Route path="bookdetails" element={<BookDetails />} />
           </Route>
         </Routes>
       </Router>
