@@ -7,14 +7,14 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-
+import { useLogin } from "../../hooks/useAuth";
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 "),
 });
 
 const Login = () => {
+  const { mutate: loginUser, isLoading, isError, error } = useLogin();
   const {
     register,
     handleSubmit,
@@ -25,12 +25,16 @@ const Login = () => {
   });
 
   const onSubmit = (data) => {
-    console.log("Valid data:", data);
+    loginUser(data, {
+      onSuccess: () => {
+        console.log("Logged in!");
+      },
+    });
   };
 
   return (
     <div
-      className="min-h-screen bg-cover bg-center flex items-center justify-center pt-20"
+      className="min-h-screen bg-cover bg-center flex items-center justify-center  py-20"
       style={{ backgroundImage: `url(${bg})` }}
     >
       <div
@@ -44,7 +48,6 @@ const Login = () => {
         <div className="w-[50%] bg-white rounded-[30px] p-12 flex flex-col items-center justify-center text-center">
           <h1 className="text-3xl font-bold mb-8">Welcome back !!</h1>
 
-        
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-[90%]">
             <button
               type="button"
@@ -56,6 +59,7 @@ const Login = () => {
 
             <button
               type="button"
+              disabled={isLoading}
               className="w-full flex items-center justify-center gap-2 bg-white text-black py-2 rounded-xl border-2 border-gray-200"
             >
               <FaFacebookF size={24} color="#2C79EA" />
@@ -70,7 +74,6 @@ const Login = () => {
               Continue with Twitter
             </button>
 
-            
             <p className="text-red-500 text-left h-[5px]">
               {errors.email?.message}
             </p>

@@ -1,0 +1,68 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  fetchAllAnnouncements,
+  fetchAnnouncementDetails,
+  addAnnouncement,
+  editAnnouncement,
+  deleteAnnouncement,
+} from "../api/announcementsApi";
+
+export const useAllAnnouncements = () => {
+  return useQuery({
+    queryKey: ["allAnnouncements"],
+    queryFn: fetchAllAnnouncements,
+  });
+};
+
+export const useAnnouncementDetails = (announcementId) => {
+  return useQuery({
+    queryKey: ["announcementDetails", announcementId],
+    queryFn: () => fetchAnnouncementDetails(announcementId),
+    enabled: !!announcementId, // only fetch if id exists
+  });
+};
+
+export const useAddAnnouncement = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: addAnnouncement,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["allAnnouncements"] });
+      alert("Announcement added successfully!");
+    },
+    onError: (error) => {
+      alert(error.response?.data?.message || "Something went wrong");
+    },
+  });
+};
+
+export const useEditAnnouncement = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: editAnnouncement,
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["allAnnouncements"] });
+      queryClient.invalidateQueries({
+        queryKey: ["announcementDetails", variables.announcementId],
+      });
+      alert("Announcement updated successfully!");
+    },
+    onError: (error) => {
+      alert(error.response?.data?.message || "Something went wrong");
+    },
+  });
+};
+
+export const useDeleteAnnouncement = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteAnnouncement,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["allAnnouncements"] });
+      alert("Announcement deleted successfully!");
+    },
+    onError: (error) => {
+      alert(error.response?.data?.message || "Something went wrong");
+    },
+  });
+};
