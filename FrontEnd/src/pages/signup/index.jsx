@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import { useSignUp } from "../../hooks/useAuth";
 const signUpSchema = z
   .object({
     fullName: z.string().min(1, "Full name is required"),
@@ -24,6 +24,13 @@ const signUpSchema = z
 
 const SignUp = () => {
   const {
+    mutate: signUpUser,
+    isLoading,
+    isError,
+    error,
+    isSuccess,
+  } = useSignUp();
+  const {
     register,
     handleSubmit,
     formState: { errors },
@@ -34,6 +41,7 @@ const SignUp = () => {
 
   const onSubmit = (data) => {
     console.log("Valid signup data:", data);
+    signUpUser(data);
   };
 
   return (
@@ -114,10 +122,21 @@ const SignUp = () => {
 
             <button
               type="submit"
+              disabled={isLoading}
               className="w-full bg-[#3BADCD] text-white py-2 rounded hover:bg-blue-700"
             >
-              Create Account
+              {isLoading ? "Creating account..." : "Create Account"}
             </button>
+            {isError && (
+              <p className="text-red-500 text-center">
+                {error?.response?.data?.message || "Something went wrong"}
+              </p>
+            )}
+            {isSuccess && (
+              <p className="text-green-600 text-center">
+                Account created! Check your email 📧
+              </p>
+            )}
 
             <div className="flex gap-2">
               <button

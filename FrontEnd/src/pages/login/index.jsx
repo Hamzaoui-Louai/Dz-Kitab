@@ -7,13 +7,14 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import { useLogin } from "../../hooks/useAuth";
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 "),
 });
 
 const Login = () => {
+  const { mutate: loginUser, isLoading, isError, error } = useLogin();
   const {
     register,
     handleSubmit,
@@ -24,7 +25,11 @@ const Login = () => {
   });
 
   const onSubmit = (data) => {
-    console.log("Valid data:", data);
+    loginUser(data, {
+      onSuccess: () => {
+        console.log("Logged in!");
+      },
+    });
   };
 
   return (
@@ -54,6 +59,7 @@ const Login = () => {
 
             <button
               type="button"
+              disabled={isLoading}
               className="w-full flex items-center justify-center gap-2 bg-white text-black py-2 rounded-xl border-2 border-gray-200"
             >
               <FaFacebookF size={24} color="#2C79EA" />

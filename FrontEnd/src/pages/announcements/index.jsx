@@ -1,128 +1,108 @@
 import React from "react";
 import announce from "../../assets/announce.png";
-import { useState } from "react";
-import cover from "../../assets/book.png";
 import { Link } from "react-router-dom";
-const Discover = () => {
-  return (
-    <section className="relative w-full overflow-hidden ">
-      <img
-        src={announce}
-        alt="Announcement"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-
-      <div className="px-20 py-8 relative z-10 h-full flex items-center">
-        <div className=" text-white">
-          <h1 className="text-xl md:text-3xl font-bold leading-tight">
-            Discover Your Next Great Read
-          </h1>
-
-          <p className="mt-4 max-w-xl text-sm md:text-base text-gray-200">
-            Explore thousands of carefully curated books across all genres. From
-            timeless classics to contemporary bestsellers, find your
-            inspiration.
-          </p>
-        </div>
+import { useAllAnnouncements } from "../../hooks/useAnnouncements";
+import cover from "../../assets/book.png";
+const Discover = () => (
+  <section className="relative w-full overflow-hidden ">
+    <img
+      src={announce}
+      alt="Announcement"
+      className="absolute inset-0 w-full h-full object-cover"
+    />
+    <div className="px-20 py-8 relative z-10 h-full flex items-center">
+      <div className=" text-white">
+        <h1 className="text-xl md:text-3xl font-bold leading-tight">
+          Discover Your Next Great Read
+        </h1>
+        <p className="mt-4 max-w-xl text-sm md:text-base text-gray-200">
+          Explore thousands of carefully curated books across all genres. From
+          timeless classics to contemporary bestsellers, find your inspiration.
+        </p>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 const Filters = () => {
-  const [openCategory, setOpenCategory] = useState(true);
-  const [openBest, setOpenBest] = useState(false);
-  const [openHistory, setOpenHistory] = useState(false);
+  const [openCategory, setOpenCategory] = React.useState(true);
+  const [openBest, setOpenBest] = React.useState(false);
+  const [openHistory, setOpenHistory] = React.useState(false);
 
   return (
-    <>
-      <aside className="rounded-2xl shadow-sm p-5 h-fit">
-        <h3 className="text-lg font-semibold mb-4">Filter Options</h3>
-        <div className="mb-4">
-          <button
-            onClick={() => setOpenCategory(!openCategory)}
-            className="w-full flex items-center justify-between font-medium text-gray-700"
+    <aside className="rounded-2xl shadow-sm p-5 h-fit">
+      <h3 className="text-lg font-semibold mb-4">Filter Options</h3>
+      <div className="mb-4">
+        <button
+          onClick={() => setOpenCategory(!openCategory)}
+          className="w-full flex items-center justify-between font-medium text-gray-700"
+        >
+          Category
+          <span
+            className={`transform transition ${openCategory ? "rotate-180" : ""}`}
           >
-            Category
-            <span
-              className={`transform transition ${
-                openCategory ? "rotate-180" : ""
-              }`}
-            >
-              ⌄
-            </span>
-          </button>
-
-          {openCategory && (
-            <ul className="mt-3 space-y-1 text-sm">
-              {[
-                "Novels",
-                "Politics",
-                "Scientific",
-                "Philosophy",
-                "Literature",
-                "Physics",
-                "Children",
-                "Religious",
-              ].map((item) => (
-                <li
-                  key={item}
-                  className={`cursor-pointer ${
-                    item === "Novels"
-                      ? "text-blue-600 font-medium"
-                      : "text-gray-500 hover:text-blue-600"
-                  }`}
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="mb-4">
-          <button
-            onClick={() => setOpenBest(!openBest)}
-            className="w-full flex items-center justify-between font-medium text-gray-700"
+            ⌄
+          </span>
+        </button>
+        {openCategory && (
+          <ul className="mt-3 space-y-1 text-sm">
+            {[
+              "Novels",
+              "Politics",
+              "Scientific",
+              "Philosophy",
+              "Literature",
+              "Physics",
+              "Children",
+              "Religious",
+            ].map((item) => (
+              <li
+                key={item}
+                className={`cursor-pointer ${item === "Novels" ? "text-blue-600 font-medium" : "text-gray-500 hover:text-blue-600"}`}
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="mb-4">
+        <button
+          onClick={() => setOpenBest(!openBest)}
+          className="w-full flex items-center justify-between font-medium text-gray-700"
+        >
+          Best Sellers
+          <span
+            className={`transform transition ${openBest ? "rotate-180" : ""}`}
           >
-            Best Sellers
-            <span
-              className={`transform transition ${openBest ? "rotate-180" : ""}`}
-            >
-              ⌄
-            </span>
-          </button>
-
-          {openBest && (
-            <p className="mt-3 text-sm text-gray-500">
-              Top selling books this week
-            </p>
-          )}
-        </div>
-
-        <div>
-          <button
-            onClick={() => setOpenHistory(!openHistory)}
-            className="w-full flex items-center justify-between font-medium text-gray-700"
+            ⌄
+          </span>
+        </button>
+        {openBest && (
+          <p className="mt-3 text-sm text-gray-500">
+            Top selling books this week
+          </p>
+        )}
+      </div>
+      <div>
+        <button
+          onClick={() => setOpenHistory(!openHistory)}
+          className="w-full flex items-center justify-between font-medium text-gray-700"
+        >
+          History
+          <span
+            className={`transform transition ${openHistory ? "rotate-180" : ""}`}
           >
-            History
-            <span
-              className={`transform transition ${
-                openHistory ? "rotate-180" : ""
-              }`}
-            >
-              ⌄
-            </span>
-          </button>
-
-          {openHistory && (
-            <p className="mt-3 text-sm text-gray-500">
-              Previously viewed categories
-            </p>
-          )}
-        </div>
-      </aside>
-    </>
+            ⌄
+          </span>
+        </button>
+        {openHistory && (
+          <p className="mt-3 text-sm text-gray-500">
+            Previously viewed categories
+          </p>
+        )}
+      </div>
+    </aside>
   );
 };
 
@@ -134,25 +114,18 @@ const BookCard = ({ book }) => (
         alt={book.title}
         className="w-full h-full object-cover"
       />
-
-      <div
-        className="absolute inset-0 bg-black/60 
-                   opacity-0 group-hover:opacity-100
-                   transition-opacity duration-300
-                   flex items-center justify-center"
-      >
+      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
         <Link
-          to="/bookdetails"
+          to={`/bookdetails`}
           className="text-white text-sm font-semibold tracking-wide"
         >
           See details
         </Link>
       </div>
     </div>
-
     <h3 className="mt-3 font-semibold text-sm truncate">{book.title}</h3>
     <p className="text-xs">{book.author}</p>
-    <p className="mt-1 text-sm font-medium">{book.price}</p>
+    <p className="mt-1 text-sm font-medium">{book.price} DA</p>
   </div>
 );
 
@@ -174,8 +147,22 @@ const Announcements = () => {
     title: "David Copperfield",
     author: "Charles Dickens",
     price: "750DA",
+    coverPictureLink: "",
   });
-
+  {
+    /*
+  if (isLoading)
+    return <p className="text-center mt-10">Loading announcements...</p>;
+  if (isError)
+    return (
+      <p className="text-center mt-10 text-red-500">
+        Failed to load announcements.
+      </p>
+    );
+  if (!books?.length)
+   return <p className="text-center mt-10">No announcements found.</p>
+  */
+  }
   return (
     <div className="bg-gray-50 min-h-screen">
       <Discover />
@@ -191,8 +178,8 @@ const Announcements = () => {
           <h2 className="text-4xl font-semibold mb-6">Novels</h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-20 gap-y-10">
-            {books.map((book, i) => (
-              <BookCard key={i} book={book} />
+            {books.map((book) => (
+              <BookCard key={book.id} book={book} />
             ))}
           </div>
 

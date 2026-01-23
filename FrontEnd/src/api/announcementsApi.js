@@ -1,0 +1,60 @@
+import axios from "axios";
+
+export const fetchAllAnnouncements = async () => {
+  const res = await axios.get("/api/announcements/all");
+  return res.data.announcements;
+};
+
+export const fetchAnnouncementDetails = async (announcementId) => {
+  const res = await axios.get(
+    `/api/announcements/details?announcementId=${announcementId}`,
+  );
+  return res.data;
+};
+
+export const addAnnouncement = async (announcementData) => {
+  const formData = new FormData();
+
+  for (const key in announcementData) {
+    if (key === "pictures") {
+      announcementData.pictures.forEach((file) =>
+        formData.append("files", file),
+      );
+    } else {
+      formData.append(key, announcementData[key]);
+    }
+  }
+
+  const res = await axios.post("/api/announcements/add", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+
+  return res.data;
+};
+
+export const editAnnouncement = async (announcementData) => {
+  const formData = new FormData();
+
+  for (const key in announcementData) {
+    if (key === "pictures") {
+      announcementData.pictures.forEach((file) =>
+        formData.append("files", file),
+      );
+    } else {
+      formData.append(key, announcementData[key]);
+    }
+  }
+
+  const res = await axios.put("/api/announcements/edit", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+
+  return res.data;
+};
+
+export const deleteAnnouncement = async (announcementId) => {
+  const res = await axios.delete(
+    `/api/announcements/delete?announcementId=${announcementId}`,
+  );
+  return res.data;
+};

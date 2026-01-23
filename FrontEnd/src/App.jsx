@@ -11,26 +11,31 @@ import HelpCenter from "./pages/helpcenter";
 import Security from "./pages/security";
 import Announcements from "./pages/announcements";
 import BookDetails from "./pages/bookDetails";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const queryClient = new QueryClient();
 function App() {
   return (
     <>
-      <Router>
-        <Routes>
-          <Route element={<MainLayout />}>
-            <Route index element={<LandingPage />} />
-            <Route path="login" element={<Login />} />
-            <Route path="signup" element={<SignUp />} />
-            <Route path="verify" element={<VerifyOTP />} />
-            <Route path="personalInfo" element={<PersonalInfo />} />
-            <Route path="email&password" element={<EmailAndPassword />} />
-            <Route path="confidentiality" element={<Confidentiality />} />
-            <Route path="helpcenter" element={<HelpCenter />} />
-            <Route path="security" element={<Security />} />
-            <Route path="announcements" element={<Announcements />} />
-            <Route path="bookdetails" element={<BookDetails />} />
-          </Route>
-        </Routes>
-      </Router>
+      <QueryClientProvider client={queryClient}>
+        <Router>
+          <Routes>
+            <Route element={<MainLayout />}>
+              <Route index element={<LandingPage />} />
+              <Route path="login" element={<Login />} />
+              <Route path="signup" element={<SignUp />} />
+              <Route path="verify" element={<VerifyOTP />} />
+              <Route path="personalInfo" element={<PersonalInfo />} />
+              <Route path="email&password" element={<EmailAndPassword />} />
+              <Route path="confidentiality" element={<Confidentiality />} />
+              <Route path="helpcenter" element={<HelpCenter />} />
+              <Route path="security" element={<Security />} />
+              <Route path="announcements" element={<Announcements />} />
+              <Route path="bookdetails" element={<BookDetails />} />
+            </Route>
+          </Routes>
+        </Router>
+      </QueryClientProvider>
     </>
   );
 }

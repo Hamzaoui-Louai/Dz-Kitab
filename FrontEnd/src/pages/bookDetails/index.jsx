@@ -1,8 +1,39 @@
-import React from "react";
+import React, { useState } from "react";
 import cover from "../../assets/book.png";
-const BookDetails = () => {
+import { usePurchaseRequest } from "../../hooks/usePurchaseRequest";
+const BookDetails = ({ announcementId }) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+
+  const purchaseMutation = usePurchaseRequest();
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+
+  const handlePurchaseSubmit = (e) => {
+    e.preventDefault();
+    purchaseMutation.mutate(
+      {
+        announcementId,
+        senderEmail: email,
+        senderPhoneNumber: phone,
+        requestMessage: message,
+      },
+      {
+        onSuccess: () => {
+          setEmail("");
+          setPhone("");
+          setMessage("");
+          closeModal();
+        },
+      },
+    );
+  };
+
   return (
-    <div className=" min-h-screen mx-20  px-6 py-8">
+    <div className="min-h-screen mx-20 px-6 py-8">
       <p className="text-sm text-blue-500 mb-6">
         Home / Books / Novels /{" "}
         <span className="text-gray-700">Guantanamo Diary</span>
@@ -12,7 +43,7 @@ const BookDetails = () => {
         <img
           src={cover}
           alt="Guantanamo Diary"
-          className="rounded-xl shadow-xl  w-52"
+          className="rounded-xl shadow-xl w-52"
         />
 
         <div className="md:col-span-2">
@@ -73,7 +104,7 @@ const BookDetails = () => {
         ))}
       </div>
 
-      <div className="mx-40 my-20 rounded-xl  p-6  items-start gap-4">
+      <div className="mx-40 my-20 rounded-xl p-6 items-start gap-4">
         <h2 className="text-3xl font-bold mb-1">Seller Details</h2>
         <div className="flex justify-between">
           <div className="flex">
@@ -99,11 +130,74 @@ const BookDetails = () => {
           <button className="bg-red-200 px-6 w-full py-2 rounded-lg">
             Go back
           </button>
-          <button className="bg-green-400 w-full text-white px-6 py-2 rounded-lg">
+          <button
+            onClick={openModal}
+            className="bg-green-400 w-full text-white px-6 py-2 rounded-lg"
+          >
             Purchase
           </button>
         </div>
       </div>
+
+      {/* Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-[#DAE5F4] rounded-xl p-8 w-full max-w-md relative">
+            <button
+              onClick={closeModal}
+              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 font-bold"
+            >
+              ✕
+            </button>
+            <h2 className="text-2xl font-bold mb-4">Purchase Details</h2>
+            <form
+              className="flex flex-col gap-4"
+              onSubmit={handlePurchaseSubmit}
+            >
+              <input
+                type="email"
+                placeholder="Your Email"
+                className="border bg-white border-gray-300 rounded-lg p-2"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+              <input
+                type="tel"
+                placeholder="Phone Number"
+                className="border bg-white border-gray-300 rounded-lg p-2"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+              />
+              <textarea
+                placeholder="Message"
+                className="border bg-white border-gray-300 rounded-lg p-2"
+                rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              ></textarea>
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="bg-[#3B61EB] text-white px-4 py-2 rounded-lg mt-2"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={purchaseMutation.isLoading}
+                  className="bg-white text-[#3B61EB] px-4 py-2 rounded-lg mt-2"
+                >
+                  Send
+                  {purchaseMutation.isLoading ? "Sending..." : "Send"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
