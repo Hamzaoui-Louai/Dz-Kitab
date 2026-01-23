@@ -6,8 +6,7 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-/* ✅ Zod schema */
+import { useSignUp } from "../../hooks/useAuth";
 const signUpSchema = z
   .object({
     fullName: z.string().min(1, "Full name is required"),
@@ -25,6 +24,13 @@ const signUpSchema = z
 
 const SignUp = () => {
   const {
+    mutate: signUpUser,
+    isLoading,
+    isError,
+    error,
+    isSuccess,
+  } = useSignUp();
+  const {
     register,
     handleSubmit,
     formState: { errors },
@@ -35,11 +41,12 @@ const SignUp = () => {
 
   const onSubmit = (data) => {
     console.log("Valid signup data:", data);
+    signUpUser(data);
   };
 
   return (
     <div
-      className="min-h-screen bg-cover bg-center flex items-center justify-center pt-30"
+      className="min-h-screen bg-cover bg-center flex items-center justify-center py-30"
       style={{ backgroundImage: `url(${bg})` }}
     >
       <div
@@ -50,7 +57,6 @@ const SignUp = () => {
           backgroundRepeat: "no-repeat",
         }}
       >
-        {/* LEFT */}
         <div className="w-[48%] flex flex-col justify-center items-center text-white p-12 bg-gradient-to-b from-black/40 via-black/20 to-black/40">
           <p className="text-4xl font-bold mb-6">Welcome abroad</p>
           <p className="text-xl text-center">
@@ -59,12 +65,10 @@ const SignUp = () => {
           </p>
         </div>
 
-        {/* RIGHT */}
         <div className="w-[52%] bg-white drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] rounded-[30px] p-12 flex flex-col items-center justify-center">
           <h1 className="text-3xl font-bold mb-8">Create Account</h1>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full">
-            {/* Full name */}
             <input
               type="text"
               placeholder="Full name"
@@ -75,7 +79,6 @@ const SignUp = () => {
               {errors.fullName?.message}
             </p>
 
-            {/* Email */}
             <input
               type="email"
               placeholder="Email"
@@ -86,7 +89,6 @@ const SignUp = () => {
               {errors.email?.message}
             </p>
 
-            {/* Password */}
             <input
               type="password"
               placeholder="Password"
@@ -97,7 +99,6 @@ const SignUp = () => {
               {errors.password?.message}
             </p>
 
-            {/* Confirm password */}
             <input
               type="password"
               placeholder="Confirm password"
@@ -108,7 +109,6 @@ const SignUp = () => {
               {errors.confirmPassword?.message}
             </p>
 
-            {/* Terms */}
             <label className="flex items-center gap-2">
               <input type="checkbox" {...register("terms")} />
               <span className="text-gray-600 text-sm">
@@ -122,10 +122,21 @@ const SignUp = () => {
 
             <button
               type="submit"
+              disabled={isLoading}
               className="w-full bg-[#3BADCD] text-white py-2 rounded hover:bg-blue-700"
             >
-              Create Account
+              {isLoading ? "Creating account..." : "Create Account"}
             </button>
+            {isError && (
+              <p className="text-red-500 text-center">
+                {error?.response?.data?.message || "Something went wrong"}
+              </p>
+            )}
+            {isSuccess && (
+              <p className="text-green-600 text-center">
+                Account created! Check your email 📧
+              </p>
+            )}
 
             <div className="flex gap-2">
               <button

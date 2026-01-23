@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
-
+import { useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 const carouselImages = [
   {
     id: 1,
@@ -19,56 +19,61 @@ const carouselImages = [
     src: "/images/carousel-203.png",
     alt: "Cyber security unlocked",
   },
-]
+];
 
 export function Hero() {
-  const [currentSlide, setCurrentSlide] = useState(0)
-  const [isClient, setIsClient] = useState(false)
-  const [slideOffset, setSlideOffset] = useState(0)
-  const [isTransitioning, setIsTransitioning] = useState(false)
-  const [clickedArrow, setClickedArrow] = useState(null)
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isClient, setIsClient] = useState(false);
+  const [slideOffset, setSlideOffset] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [clickedArrow, setClickedArrow] = useState(null);
 
   useEffect(() => {
-    setIsClient(true)
-  }, [])
+    setIsClient(true);
+  }, []);
 
   const handleNextSlide = () => {
-    if (isTransitioning) return
-    setIsTransitioning(true)
-    setClickedArrow("next")
-    setSlideOffset(-100)
+    if (isTransitioning) return;
+    setIsTransitioning(true);
+    setClickedArrow("next");
+    setSlideOffset(-100);
     setTimeout(() => {
-      setCurrentSlide((prev) => (prev + 1) % carouselImages.length)
-      setSlideOffset(0)
-      setIsTransitioning(false)
-      setClickedArrow(null)
-    }, 700)
-  }
+      setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+      setSlideOffset(0);
+      setIsTransitioning(false);
+      setClickedArrow(null);
+    }, 700);
+  };
 
   const handlePrevSlide = () => {
-    if (isTransitioning) return
-    setIsTransitioning(true)
-    setClickedArrow("prev")
-    setSlideOffset(100)
+    if (isTransitioning) return;
+    setIsTransitioning(true);
+    setClickedArrow("prev");
+    setSlideOffset(100);
     setTimeout(() => {
-      setCurrentSlide((prev) => (prev - 1 + carouselImages.length) % carouselImages.length)
-      setSlideOffset(0)
-      setIsTransitioning(false)
-      setClickedArrow(null)
-    }, 700)
-  }
+      setCurrentSlide(
+        (prev) => (prev - 1 + carouselImages.length) % carouselImages.length
+      );
+      setSlideOffset(0);
+      setIsTransitioning(false);
+      setClickedArrow(null);
+    }, 700);
+  };
 
   if (!isClient) {
-    return null
+    return null;
   }
 
-  const prevSlide = (currentSlide - 1 + carouselImages.length) % carouselImages.length
-  const nextSlide = (currentSlide + 1) % carouselImages.length
+  const prevSlide =
+    (currentSlide - 1 + carouselImages.length) % carouselImages.length;
+  const nextSlide = (currentSlide + 1) % carouselImages.length;
 
   return (
     <section className="py-20 px-4 bg-white">
       <div className="max-w-6xl mx-auto text-center">
-        <h1 className="text-5xl md:text-6xl font-bold text-black mb-6">Hurry and join readers community!</h1>
+        <h1 className="text-5xl md:text-6xl font-bold text-black mb-6">
+          Hurry and join readers community!
+        </h1>
 
         <p className="text-lg text-gray-700 mb-16 leading-relaxed max-w-2xl mx-auto">
           Every book holds more than words — it holds a journey.
@@ -81,7 +86,11 @@ export function Hero() {
         <div className="flex flex-col items-center justify-center">
           <div className="relative w-full max-w-6xl h-96 md:h-screen-1/2 rounded-2xl overflow-hidden shadow-lg mb-8 bg-gray-100">
             <div
-              className={`flex h-full ${isTransitioning ? "transition-transform duration-700 ease-in-out" : ""}`}
+              className={`flex h-full ${
+                isTransitioning
+                  ? "transition-transform duration-700 ease-in-out"
+                  : ""
+              }`}
               style={{
                 transform: `translateX(${slideOffset}%)`,
               }}
@@ -129,15 +138,15 @@ export function Hero() {
                   key={index}
                   onClick={() => {
                     if (!isTransitioning && index !== currentSlide) {
-                      setIsTransitioning(true)
-                      const offset = index > currentSlide ? -100 : 100
-                      setSlideOffset(offset)
+                      setIsTransitioning(true);
+                      const offset = index > currentSlide ? -100 : 100;
+                      setSlideOffset(offset);
                       setTimeout(() => {
-                        setCurrentSlide(index)
-                        setSlideOffset(0)
-                        setIsTransitioning(false)
-                        setClickedArrow(null)
-                      }, 700)
+                        setCurrentSlide(index);
+                        setSlideOffset(0);
+                        setIsTransitioning(false);
+                        setClickedArrow(null);
+                      }, 700);
                     }
                   }}
                   disabled={isTransitioning}
@@ -161,11 +170,14 @@ export function Hero() {
             </button>
           </div>
 
-          <button className="mt-12 px-12 py-4 bg-blue-500 text-white font-semibold text-lg rounded-lg hover:bg-blue-600 transition-colors duration-200">
+          <Link
+            to="/announcements"
+            className="mt-12 px-12 py-4 bg-blue-500 text-white font-semibold text-lg rounded-lg hover:bg-blue-600 transition-colors duration-200"
+          >
             Get Started!
-          </button>
+          </Link>
         </div>
       </div>
     </section>
-  )
+  );
 }
