@@ -2,11 +2,12 @@ import bg from "../../assets/bg-login.png";
 import cover from "../../assets/form-image.png";
 import { FaFacebookF } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSignUp } from "../../hooks/useAuth";
+
 const signUpSchema = z
   .object({
     fullName: z.string().min(1, "Full name is required"),
@@ -39,9 +40,22 @@ const SignUp = () => {
     mode: "onChange",
   });
 
+  const navigate = useNavigate();
+
   const onSubmit = (data) => {
-    console.log("Valid signup data:", data);
-    signUpUser(data);
+    signUpUser(data, {
+      onSuccess: (response) => {
+        console.log("Signup successful:", response.data);
+        navigate("/verifyotp", { state: { email: data.email } });
+      },
+      onError: (err) => {
+        console.error(
+          "Signup failed:",
+          err.response?.data?.message || err.message,
+        );
+        alert(err.response?.data?.message || "Signup failed");
+      },
+    });
   };
 
   return (

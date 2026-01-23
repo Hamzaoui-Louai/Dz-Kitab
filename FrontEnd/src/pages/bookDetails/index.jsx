@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import cover from "../../assets/book.png";
 import { usePurchaseRequest } from "../../hooks/usePurchaseRequest";
+import { Link } from "react-router-dom";
 const BookDetails = ({ announcementId }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [email, setEmail] = useState("");
@@ -35,7 +36,7 @@ const BookDetails = ({ announcementId }) => {
   return (
     <div className="min-h-screen mx-20 px-6 py-8">
       <p className="text-sm text-blue-500 mb-6">
-        Home / Books / Novels /{" "}
+        <Link to="/announcements">Books</Link> / Novels /{" "}
         <span className="text-gray-700">Guantanamo Diary</span>
       </p>
 

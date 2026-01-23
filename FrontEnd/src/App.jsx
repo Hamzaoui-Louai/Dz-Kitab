@@ -24,7 +24,7 @@ function App() {
               <Route index element={<LandingPage />} />
               <Route path="login" element={<Login />} />
               <Route path="signup" element={<SignUp />} />
-              <Route path="verify" element={<VerifyOTP />} />
+              <Route path="verifyotp" element={<VerifyOTP />} />
               <Route path="personalInfo" element={<PersonalInfo />} />
               <Route path="email&password" element={<EmailAndPassword />} />
               <Route path="confidentiality" element={<Confidentiality />} />
