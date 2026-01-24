@@ -1,10 +1,20 @@
 import { Link } from "react-router-dom";
 import { NavLink, useLocation } from "react-router-dom";
-
+import { CiLogout } from "react-icons/ci";
+import { useNavigate } from "react-router-dom";
+import { CgProfile } from "react-icons/cg";
 export function Header() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const handleLogout = () => {
+    localStorage.setItem("token", "");
+    navigate("/");
+  };
   const isNavInvisible =
     location.pathname != "/Signup" && location.pathname != "/login";
+  const token = localStorage.getItem("token");
+  const isLoggedIn = !!token; // true if token exists
+
   return (
     <header
       className={` ${isNavInvisible ? "  shadow-sm " : "fixed bg-transparent"}`}
@@ -40,7 +50,7 @@ export function Header() {
             </button>
           </div>
         )}
-        {isNavInvisible && (
+        {isNavInvisible && !isLoggedIn && (
           <div className="flex items-center gap-4">
             <Link
               to="/Signup"
@@ -54,6 +64,16 @@ export function Header() {
             >
               Log in
             </Link>
+          </div>
+        )}
+        {isLoggedIn && (
+          <div className="flex">
+            <Link to="/personalInfo">
+              <CgProfile size={30} className="rounded-full" />
+            </Link>
+            <div onClick={handleLogout} className="cursor-pointer">
+              <CiLogout size={30} />
+            </div>
           </div>
         )}
       </div>

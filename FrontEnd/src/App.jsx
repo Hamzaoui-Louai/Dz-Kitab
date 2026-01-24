@@ -11,6 +11,10 @@ import HelpCenter from "./pages/helpcenter";
 import Security from "./pages/security";
 import Announcements from "./pages/announcements";
 import BookDetails from "./pages/bookDetails";
+import Profile from "./pages/profile";
+import AddAnnouncement from "./pages/add_annoucement";
+import EditAnnouncement from "./pages/edit_annoucement";
+import Review from "./pages/review";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const queryClient = new QueryClient();
@@ -32,6 +36,10 @@ function App() {
               <Route path="security" element={<Security />} />
               <Route path="announcements" element={<Announcements />} />
               <Route path="bookdetails" element={<BookDetails />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="add_annoucement" element={<AddAnnouncement />} />
+              <Route path="edit_annoucement" element={<EditAnnouncement />} />
+              <Route path="review" element={<Review />} />
             </Route>
           </Routes>
         </Router>
