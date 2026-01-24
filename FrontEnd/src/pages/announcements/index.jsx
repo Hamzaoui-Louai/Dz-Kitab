@@ -110,7 +110,7 @@ const BookCard = ({ book }) => (
   <div className="text-center">
     <div className="relative rounded-xl shadow-2xl hover:shadow-md overflow-hidden group">
       <img
-        src={cover}
+        src={book.coverPictureLink}
         alt={book.title}
         className="w-full h-full object-cover"
       />
@@ -143,26 +143,22 @@ const Pagination = () => (
 );
 
 const Announcements = () => {
-  const books = Array(12).fill({
-    title: "David Copperfield",
-    author: "Charles Dickens",
-    price: "750DA",
-    coverPictureLink: "",
-  });
-  {
-    /*
+  // Fetch announcements using your hook
+  const { data: books, isLoading, isError } = useAllAnnouncements();
+
   if (isLoading)
     return <p className="text-center mt-10">Loading announcements...</p>;
+
   if (isError)
     return (
       <p className="text-center mt-10 text-red-500">
         Failed to load announcements.
       </p>
     );
+
   if (!books?.length)
-   return <p className="text-center mt-10">No announcements found.</p>
-  */
-  }
+    return <p className="text-center mt-10">No announcements found.</p>;
+
   return (
     <div className="bg-gray-50 min-h-screen">
       <Discover />
@@ -179,7 +175,10 @@ const Announcements = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-20 gap-y-10">
             {books.map((book) => (
-              <BookCard key={book.id} book={book} />
+              <BookCard
+                key={book.id || book.title} // fallback to title if no id
+                book={book}
+              />
             ))}
           </div>
 
@@ -189,5 +188,4 @@ const Announcements = () => {
     </div>
   );
 };
-
 export default Announcements;

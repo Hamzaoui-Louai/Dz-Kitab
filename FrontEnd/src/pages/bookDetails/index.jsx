@@ -115,9 +115,12 @@ const BookDetails = ({ announcementId }) => {
               <p className="text-sm text-gray-500">Lawyer</p>
             </div>
           </div>
-          <button className="bg-[#67A3F3] text-white px-4 py-2 h-12 rounded-lg text-sm">
+          <Link
+            to="/profile"
+            className="bg-[#67A3F3] text-white px-4 py-2 h-12 rounded-lg text-sm"
+          >
             View Profile
-          </button>
+          </Link>
         </div>
         <div className="bg-blue-400 m-20 text-white p-4 rounded-xl mt-4 font-bold">
           salam 3likm khawti lyoum jbtlkm ktab ta3 ould slahi client ta3i l
