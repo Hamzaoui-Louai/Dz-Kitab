@@ -1,6 +1,6 @@
 //imports
 import * as z from "zod"
-import { uploadNewImage ,} from '../utils/picturesUtils.js'
+import { uploadNewImage , deleteImage } from '../utils/picturesUtils.js'
 import axios from "axios";
 
 import prisma from "../prisma/prismaClient.js";
@@ -51,6 +51,95 @@ async function createAnnouncement(userId,announcementInfo)
     {
         console.log(error)
         throw {message : 'an error occured while creating the announcement'}
+    }
+}
+
+async function readAnnouncements(index,count,filters,search)
+{
+    try{
+        /*
+        const announcements = await prisma.$queryRaw`
+        SELECT 
+            title,
+            author,
+            price,
+            "coverPictureLink",
+            ts_rank(
+            setweight(to_tsvector('english', title), 'A') ||
+            setweight(to_tsvector('english', author), 'B'),
+            plainto_tsquery('english', ${search})
+            ) AS rank
+        FROM "Announcements"
+        WHERE
+            (${search} IS NULL OR
+            (
+                setweight(to_tsvector('english', title), 'A') ||
+                setweight(to_tsvector('english', author), 'B')
+            ) @@ plainto_tsquery('english', ${search})
+            )
+            AND (${filters.publishDateMin} IS NULL OR price >= ${filters.publishDateMin})
+            AND (${filters.publishDateMax} IS NULL OR price <= ${filters.publishDateMax})
+            AND (${filters.state} IS NULL OR state = ${filters.state})
+            AND (${filters.language} IS NULL OR language = ${filters.language})
+            AND (${filters.priceMin} IS NULL OR price >= ${filters.priceMin})
+            AND (${filters.priceMax} IS NULL OR price <= ${filters.priceMax})
+        ORDER BY
+            CASE WHEN ${search} IS NULL THEN 0 ELSE rank END DESC,
+            id DESC
+        LIMIT ${count}
+        OFFSET ${count*index};
+    `;
+    */
+    
+    const announcements = await prisma.announcements.findMany({
+        where: {
+            AND: [
+            // publish date range
+            (filters.publishDateMin || filters.publishDateMax) ? {
+                AND: [
+                    filters.publishDateMin ? { publishDate: { gte: filters.publishDateMin } } : {},
+                    filters.publishDateMax ? { publishDate: { lte: filters.publishDateMax } } : {},
+                ]
+            } : {},
+            // state filter
+            filters.state ? { state: { equals: filters.state } } : {},
+            // price range
+            (filters.priceMin || filters.priceMax) ? {
+                AND: [
+                    filters.priceMin ? { price: { gte: filters.priceMin } } : {},
+                    filters.priceMax ? { price: { lte: filters.priceMax } } : {},
+                ]
+            } : {},
+            // language filter
+            filters.language ? { language: { equals: filters.language } } : {},
+            // search on title + author
+            search ? {
+                OR: [
+                    { title: { contains: search, mode: "insensitive" } },
+                    { author: { contains: search, mode: "insensitive" } },
+                ]
+            } : {},
+        ],
+        },
+        take: Number(count),
+        skip: Number(index*count),
+        orderBy: [
+          { id: 'desc' } // fallback order
+        ],
+        select: {
+            title: true,
+            author: true,
+            price: true,
+            coverPictureLink: true,
+        },
+    });
+
+
+    return announcements;
+    }
+    catch(error)
+    {
+        throw(error)
     }
 }
 
@@ -219,6 +308,42 @@ async function uploadAnnouncementPicturesAndStoreThem(announcementPictures,annou
     }
 }
 
+async function getImagePublicIdFromUrl(announcementPictureLink)
+{
+    try{
+        const publicId = await prisma.announcementPictures.findFirst({
+            where:{
+                announcementPictureLink:announcementPictureLink
+            },
+            select:{
+                announcementPicturePublicId:true
+            }
+        })
+        return publicId;
+    }
+    catch (error)
+    {
+        throw(error)
+    }
+}
+
+async function deleteAnnouncementPicture(announcementPictureLink)
+{
+    try{
+        const announcementPicturePublicId = await getImagePublicIdFromUrl(announcementPictureLink)
+        await deleteImage(announcementPicturePublicId)
+        await prisma.announcementPictures.delete({
+            where:{
+                announcementPicturePublicId:announcementPicturePublicId
+            }
+        })
+    }
+    catch (error)
+    {
+        throw(error)
+    }
+}
+
 async function tokenUserIdMatchesAnnouncementUserId(tokenUserId,announcementId)
 {
     try{
@@ -235,6 +360,29 @@ async function tokenUserIdMatchesAnnouncementUserId(tokenUserId,announcementId)
         else
         {
             return false
+        }
+    }
+    catch(error)
+    {
+        throw(error)
+    }
+}
+
+async function canAddNewAnnouncementPictures(announcementId)
+{
+    try{
+        const announcementPicturesCount = await prisma.announcementPictures.count({
+            where: {
+                announcementId:announcementId
+            }
+        })
+        if(announcementPicturesCount<5)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
     catch(error)
@@ -346,6 +494,87 @@ async function fetchBook(isbn)
     return null
 }
 
+async function getPricesFromAnnouncements(isbn)
+{
+    try
+    {    
+        const prices = await prisma.announcements.findMany({
+            where: {
+                bookISBN: isbn
+            },
+            select:
+            {
+                price: true
+            }
+        })
+        return prices;
+    }
+    catch(error)
+    {
+        throw(error)
+    }
+}
+
+async function getPricesFromSoldBooks(isbn)
+{
+    try
+    {    
+        const prices = await prisma.soldBooks.findMany({
+            where: {
+                bookISBN: isbn
+            },
+            select:
+            {
+                price: true
+            }
+        })
+        return prices;
+    }
+    catch(error)
+    {
+        throw(error)
+    }
+}
+
+function calculateAveragePrice(prices)
+{
+    if(prices.length === 0)
+    {
+        return 0;
+    }
+    let sum = 0;
+    for (let i = 0; i< prices.length; i++)
+    {
+        sum += prices[i].price;
+    }
+    const average = sum/prices.length
+    return average;
+}
+
+async function calculatePriceIndex(isbn)
+{
+    const announcementsPrices = await getPricesFromAnnouncements(isbn)
+    const soldBooksPrices = await getPricesFromSoldBooks(isbn)
+    console.log(announcementsPrices)
+    console.log(soldBooksPrices)
+    const announcementsPricesAverage = calculateAveragePrice(announcementsPrices);
+    const soldBooksPricesAverage = calculateAveragePrice(soldBooksPrices);
+    let sum = 0;
+    let coefficientSum = 0;
+    if(announcementsPricesAverage)
+    {
+        sum += announcementsPricesAverage;
+        coefficientSum += 1;
+    }
+    if(soldBooksPricesAverage)
+    {
+        sum += soldBooksPricesAverage * 2;
+        coefficientSum += 2;
+    }
+    const priceAverage = sum/coefficientSum;
+    return priceAverage;
+}
+
 //controllers
 export async function addAnnouncement(req,res)
 {
@@ -451,7 +680,31 @@ catch (error)
 
 export async function getAllAnnouncements(req,res)
 {
-    
+    /*
+    * - get index , count , filters , and search query from request
+    * - get announcements from database
+    * - resend them
+    */
+    try{
+        const index = req?.query?.index
+        const count = req?.query?.count
+        const filters = {
+            publishDateMin : req?.query?.publishDateMin,
+            publishDateMax : req?.query?.publishDateMax,
+            priceMin : req?.query?.priceMin,
+            priceMax : req?.query?.priceMax,
+            language : req?.query?.language,
+            state : req?.query?.state
+        }
+        const search = req?.query?.search
+        const announcements = await readAnnouncements(index,count,filters,search)
+        res.status(200).send({announcements:announcements})
+    }
+    catch (error)
+    {
+        console.log(error)
+        res.status(500).send({message:'something went wrong , please try again'})
+    }
 }
 
 export async function editUserAnnouncement(req,res)
@@ -512,12 +765,62 @@ catch (error)
 
 export async function addPictureToUserAnnouncement(req,res)
 {
-
+    /*
+    * - get announcement id and picture from request 
+    * - check if the user owns the announcement
+    * - confirm the number of pictures that the announcement already has
+    * - upload the image 
+    * - add its info to the db 
+    */
+    try{
+        const announcementId = req?.body?.announcementId;
+        const userId = req?.tokenUserId;
+        const announcementPictures = req?.files
+        if(!tokenUserIdMatchesAnnouncementUserId(userId,announcementId))
+        {
+            res.status(403).send({message:'you have to own the announcement to perform this action'})
+            return;
+        }
+        if(!canAddNewAnnouncementPictures(announcementId))
+        {
+            res.status(409).send({message:'this announcement already has the max number of pictures'})
+            return;
+        }
+        await uploadAnnouncementPicturesAndStoreThem(announcementPictures,announcementId)
+        res.status(201).send({message:'successfuly added the picture to the announcement'})
+    }
+    catch(error)
+    {
+        console.log(error)
+        res.status(500).send({message:'something went wrong , please try again'})
+    }
 }
 
 export async function deletePictureFromUserAnnouncement(req,res)
 {
-
+    /*
+    * - get announcement id and picture url from request 
+    * - check if the user owns the announcement 
+    * - delete it from image storage 
+    * - delete its info from the database
+    */
+    try{
+        const announcementId = req?.body?.announcementId;
+        const userId = req?.tokenUserId;
+        const pictureLink = req?.pictureLink;
+        if(!tokenUserIdMatchesAnnouncementUserId(userId,announcementId))
+        {
+            res.status(403).send({message:'you have to own the announcement to perform this action'})
+            return;
+        }
+        await deleteAnnouncementPicture(pictureLink)
+        res.status(201).send({message:'successfuly deleted the picture from the announcement'})
+    }
+    catch(error)
+    {
+        console.log(error)
+        res.status(500).send({message:'something went wrong , please try again'})
+    }
 }
 
 export async function deleteUserAnnouncement(req,res)
@@ -584,5 +887,37 @@ export async function getBookByISBN(req,res)
 
 export async function getPriceIndex(req,res)
 {
-
+    /* 
+    * - get isbn and price
+    * - check if book is in db 
+    * - get the average of prices for this book from announcements with coefficient of 1 and sold books with coefficient of 2 which is the price index
+    */
+    try{
+        const isbn = req?.query?.isbn
+        if(!isIsbnValid(isbn))
+        {
+            res.status(400).send({message:'isbn is invalid'})
+            return;
+        }
+        const book = await fetchBookFromDb(isbn)
+        if(!book)
+        {
+            res.status(404).send({message:'can\'t calculate the price index for this book'})
+            return;
+        }
+        const priceIndex = await calculatePriceIndex(isbn)
+        console.log(priceIndex)
+        if(!priceIndex)
+        {
+            res.status(404).send({message:'can\'t calculate the price index for this book'})
+            console.log('price index is 0')
+            return;
+        }
+        res.status(200).send({priceIndex:priceIndex})
+    }
+    catch (error)
+    {
+        console.log(error)
+        res.status(500).send({message:'something went wrong , please try again'})
+    }
 }
