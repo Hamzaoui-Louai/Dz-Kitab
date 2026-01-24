@@ -1,0 +1,202 @@
+[
+    {
+        "ISBN": "9780140328721",
+        "title": "Fantastic Mr. Fox",
+        "author": "Roald Dahl",
+        "publisher": "Puffin Books",
+        "description": "A clever fox outwits farmers Boggis, Bunce and Bean.",
+        "publishDate": "1970",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780140328721-L.jpg"
+    },
+    {
+        "ISBN": "9780439554930",
+        "title": "Harry Potter and the Sorcerer's Stone",
+        "author": "J. K. Rowling",
+        "publisher": "Scholastic",
+        "description": "The first book in the Harry Potter series.",
+        "publishDate": "1998",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780439554930-L.jpg"
+    },
+    {
+        "ISBN": "9780451524935",
+        "title": "1984",
+        "author": "George Orwell",
+        "publisher": "Signet Classics",
+        "description": "Dystopian novel about surveillance and totalitarianism.",
+        "publishDate": "1950",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+    },
+    {
+        "ISBN": "9780141439518",
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "publisher": "Penguin Classics",
+        "description": "Classic novel of manners and marriage.",
+        "publishDate": "2002",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg"
+    },
+    {
+        "ISBN": "9780061120084",
+        "title": "To Kill a Mockingbird",
+        "author": "Harper Lee",
+        "publisher": "Harper Perennial Modern Classics",
+        "description": "A young girl confronts race and injustice in the South.",
+        "publishDate": "2006",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg"
+    },
+    {
+        "ISBN": "9780743273565",
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "publisher": "Scribner",
+        "description": "A portrait of the Jazz Age in all of its decadence.",
+        "publishDate": "2004",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg"
+    },
+    {
+        "ISBN": "9780140449136",
+        "title": "The Odyssey",
+        "author": "Homer",
+        "publisher": "Penguin Classics",
+        "description": "Epic Greek poem of Odysseus’s journey home.",
+        "publishDate": "2003",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780140449136-L.jpg"
+    },
+    {
+        "ISBN": "9780140177398",
+        "title": "Of Mice and Men",
+        "author": "John Steinbeck",
+        "publisher": "Penguin Books",
+        "description": "Two displaced ranch workers chase a dream in the 1930s.",
+        "publishDate": "1993",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780140177398-L.jpg"
+    },
+    {
+        "ISBN": "9780307346605",
+        "title": "The Road",
+        "author": "Cormac McCarthy",
+        "publisher": "Vintage",
+        "description": "A father and son journey through a post-apocalyptic world.",
+        "publishDate": "2006",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780307346605-L.jpg"
+    },
+    {
+        "ISBN": "9780141182803",
+        "title": "Brave New World",
+        "author": "Aldous Huxley",
+        "publisher": "Vintage",
+        "description": "Futuristic dystopia of engineered happiness.",
+        "publishDate": "1994",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780141182803-L.jpg"
+    },
+    {
+        "ISBN": "9780140449266",
+        "title": "Crime and Punishment",
+        "author": "Fyodor Dostoevsky",
+        "publisher": "Penguin Classics",
+        "description": "Moral dilemmas of a guilt-ridden murderer.",
+        "publishDate": "2002",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780140449266-L.jpg"
+    },
+    {
+        "ISBN": "9780142437230",
+        "title": "Moby Dick",
+        "author": "Herman Melville",
+        "publisher": "Penguin Classics",
+        "description": "Obsessive hunt for the white whale.",
+        "publishDate": "2003",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780142437230-L.jpg"
+    },
+    {
+        "ISBN": "9780140449273",
+        "title": "Anna Karenina",
+        "author": "Leo Tolstoy",
+        "publisher": "Penguin Classics",
+        "description": "Tragic story of love and society in Russia.",
+        "publishDate": "2003",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780140449273-L.jpg"
+    },
+    {
+        "ISBN": "9780140449181",
+        "title": "War and Peace",
+        "author": "Leo Tolstoy",
+        "publisher": "Penguin Classics",
+        "description": "Epic novel of Russia in Napoleonic era.",
+        "publishDate": "2007",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780140449181-L.jpg"
+    },
+    {
+        "ISBN": "9780142437179",
+        "title": "The Scarlet Letter",
+        "author": "Nathaniel Hawthorne",
+        "publisher": "Penguin Classics",
+        "description": "Puritan guilt and sin in 17th-century Massachusetts.",
+        "publishDate": "2002",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780142437179-L.jpg"
+    },
+    {
+        "ISBN": "9780060850524",
+        "title": "The Alchemist",
+        "author": "Paulo Coelho",
+        "publisher": "HarperOne",
+        "description": "A shepherd’s journey to discover his destiny.",
+        "publishDate": "1993",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780060850524-L.jpg"
+    },
+    {
+        "ISBN": "9780307277671",
+        "title": "Thinking, Fast and Slow",
+        "author": "Daniel Kahneman",
+        "publisher": "Farrar, Straus and Giroux",
+        "description": "Two systems of thought and how they shape decisions.",
+        "publishDate": "2011",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780307277671-L.jpg"
+    },
+    {
+        "ISBN": "9780307387899",
+        "title": "The Things They Carried",
+        "author": "Tim O’Brien",
+        "publisher": "Mariner Books",
+        "description": "Stories of soldiers in the Vietnam War.",
+        "publishDate": "2009",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780307387899-L.jpg"
+    },
+    {
+        "ISBN": "9780553213119",
+        "title": "Dracula",
+        "author": "Bram Stoker",
+        "publisher": "Bantam Classics",
+        "description": "Classic gothic vampire novel.",
+        "publishDate": "1981",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780553213119-L.jpg"
+    },
+    {
+        "ISBN": "9780140449105",
+        "title": "Les Misérables",
+        "author": "Victor Hugo",
+        "publisher": "Penguin Classics",
+        "description": "Epic tale of justice, love, and redemption in France.",
+        "publishDate": "2002",
+        "language": "eng",
+        "coverPictureLink": "https://covers.openlibrary.org/b/isbn/9780140449105-L.jpg"
+    }
+]

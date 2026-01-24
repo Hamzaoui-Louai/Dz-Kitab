@@ -1,10 +1,13 @@
-import express from "express";
-import dotenv from "dotenv";
-import authRouter from "./routes/authRoutes.js";
-import announcementRouter from "./routes/announcementRoutes.js";
-import { uploadNewImage } from "./utils/picturesUtils.js";
-import { uploadPfpMiddleware } from "./middleware/picturesMiddleware.js";
+import express from 'express';
+import dotenv from 'dotenv';
+import authRouter from './routes/authRoutes.js'
+import announcementRouter from './routes/announcementRoutes.js'
+import userRouter from './routes/userRoutes.js'
+import purchaseRequestRouter from './routes/purchaseRequestsRoutes.js'
+import { uploadNewImage } from './utils/picturesUtils.js';
+import { uploadPfpMiddleware } from './middleware/picturesMiddleware.js';
 import cors from "cors";
+
 dotenv.config();
 
 export const app = express();
@@ -17,15 +20,17 @@ app.use(
   }),
 );
 
-app.use(express.json());
+app.use(express.json())
 
-app.use("/api/auth", authRouter);
+app.use('/api/auth',authRouter)
 
-app.use(express.json());
+app.use('/api/announcement',announcementRouter)
 
-app.use("/api/auth", authRouter);
+app.use('/api/user',userRouter)
 
-app.use("/api/announcement", announcementRouter);
+app.use('/api/purchaseRequest',purchaseRequestRouter)
+
+app.get("/health", (_, res) => res.send("ok"));
 
 //catching invalid routes and http methods
 function catchInvalidRouteOrHttpMethod(req, res) {
