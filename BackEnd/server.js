@@ -14,7 +14,7 @@ export const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(
   cors({
-    origin: "http://localhost:5173", // your frontend URL
+    origin: process.env.FRONT_END_URL, // your frontend URL
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true, // optional, if you use cookies
   }),
