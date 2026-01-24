@@ -190,7 +190,7 @@ async function seedDataBase()
 {
     //await seedUsersTable(users); //already seeded
     //await seedBooksTable(books); //already seeded
-    await seedAnnouncementsTable(announcements);
+    //await seedAnnouncementsTable(announcements); //already seeded
 }
 
 await seedDataBase();
