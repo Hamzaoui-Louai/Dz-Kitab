@@ -12,9 +12,11 @@ dotenv.config();
 
 export const app = express();
 const PORT = process.env.PORT || 3000;
+console.log(process.env.FRONT_END_URL)
 app.use(
   cors({
-    origin: "http://localhost:5173", // your frontend URL
+    origin: process.env.FRONT_END_URL, // your frontend URL
+    //origin: "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true, // optional, if you use cookies
   }),

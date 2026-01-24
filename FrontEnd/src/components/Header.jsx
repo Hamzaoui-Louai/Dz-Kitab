@@ -1,19 +1,35 @@
-import { Link } from "react-router-dom";
-import { NavLink, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { CiLogout } from "react-icons/ci";
+import { CgProfile } from "react-icons/cg";
+import { useState } from "react";
+import Popup from "./popup";
+import Modal from "../components/modal";
 
 export function Header() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [isProfileOpen, setIsProfileOpen] = useState(false); // new state
+
+  const handleLogout = () => {
+    localStorage.setItem("token", "");
+    navigate("/");
+  };
+
   const isNavInvisible =
-    location.pathname != "/Signup" && location.pathname != "/login";
+    location.pathname !== "/Signup" && location.pathname !== "/login";
+  const token = localStorage.getItem("token");
+  const isLoggedIn = !!token;
+
   return (
     <header
-      className={` ${isNavInvisible ? "  shadow-sm " : "fixed bg-transparent"}`}
+      className={`${isNavInvisible ? "shadow-sm" : "fixed bg-transparent"}`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between py-4 px-4">
         <a href="/" className="flex items-center gap-3">
           <img src="/logo1.png" alt="DZ-Kitab logo" className="w-10 h-10" />
           <span className="text-xl font-bold">DZ-kitab</span>
         </a>
+
         {isNavInvisible && (
           <div className="flex-1 mx-8 max-w-md flex items-center gap-3">
             <div className="relative flex items-center flex-1 bg-gray-100 rounded-full border border-gray-300 focus-within:border-[#3B61EB]">
@@ -40,7 +56,8 @@ export function Header() {
             </button>
           </div>
         )}
-        {isNavInvisible && (
+
+        {isNavInvisible && !isLoggedIn && (
           <div className="flex items-center gap-4">
             <Link
               to="/Signup"
@@ -56,7 +73,28 @@ export function Header() {
             </Link>
           </div>
         )}
+
+        {isLoggedIn && (
+          <div className="flex items-center gap-4">
+            {/* Profile icon triggers popup */}
+            <div
+              onClick={() => setIsProfileOpen(true)}
+              className="cursor-pointer"
+            >
+              <CgProfile size={30} className="rounded-full" />
+            </div>
+
+            <div onClick={handleLogout} className="cursor-pointer">
+              <CiLogout size={30} />
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Modal for profile sidebar */}
+      <Modal isOpen={isProfileOpen} onClose={() => setIsProfileOpen(false)}>
+        <Popup />
+      </Modal>
     </header>
   );
 }
