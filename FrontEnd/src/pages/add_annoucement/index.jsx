@@ -54,6 +54,10 @@ const AddAnnouncement = () => {
       pictures: [cover, ...additionalPhotos],
     };
 
+    console.log(announcementData);
+    console.log(typeof price);
+    console.log(typeof state);
+
     addAnnouncement(announcementData);
   };
 
@@ -157,7 +161,7 @@ const AddAnnouncement = () => {
                   Publication date
                 </label>
                 <input
-                  type="date"
+                  type="text"
                   className="w-full border rounded-lg p-3"
                   value={publishDate}
                   onChange={(e) => setPublishDate(e.target.value)}
@@ -201,6 +205,7 @@ const AddAnnouncement = () => {
                 <input
                   type="file"
                   accept="image/*"
+                  name="announcementPictures"
                   onChange={handleCoverChange}
                   className="hidden"
                 />

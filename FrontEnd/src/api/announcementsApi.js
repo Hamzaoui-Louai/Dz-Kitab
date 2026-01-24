@@ -19,11 +19,14 @@ export const addAnnouncement = async (announcementData) => {
   for (const key in announcementData) {
     if (key === "pictures") {
       announcementData.pictures.forEach((file) =>
-        formData.append("files", file),
+        formData.append("announcementPictures", file),
       );
     } else {
       formData.append(key, announcementData[key]);
     }
+  }
+  for (const [key, value] of formData.entries()) {
+    console.log(key, value);
   }
 
   const res = await axios.post("/api/announcement/addAnnouncement", formData, {
