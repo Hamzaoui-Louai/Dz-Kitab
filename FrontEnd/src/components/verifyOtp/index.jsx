@@ -1,10 +1,14 @@
 import bg from "../../assets/bg-login.png";
 import cover from "../../assets/form-image.png";
 import { useState } from "react";
-
+import { useLocation, useNavigate } from "react-router-dom";
+import { useVerifyEmailOtp } from "../../hooks/useAuth";
 const VerifyOTP = () => {
-  const [otp, setOtp] = useState(Array(6).fill(""));
-
+  const [otp, setOtp] = useState(Array(8).fill(""));
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { mutate: verifyOtp, isLoading } = useVerifyEmailOtp();
+  const email = location.state?.email;
   const handleChange = (value, index) => {
     if (!/^\d?$/.test(value)) return;
 
@@ -12,11 +16,25 @@ const VerifyOTP = () => {
     newOtp[index] = value;
     setOtp(newOtp);
 
-    if (value && index < 5) {
+    if (value && index < 7) {
       document.getElementById(`otp-${index + 1}`).focus();
     }
   };
-
+  const handleVerify = () => {
+    const otpCode = otp.join("");
+    verifyOtp(
+      { email, otp: otpCode },
+      {
+        onSuccess: (res) => {
+          alert(res.data.message); // success message from backend
+          window.location.href = "/login"; // redirect to login
+        },
+        onError: (err) => {
+          alert(err.response?.data?.message || "OTP verification failed");
+        },
+      },
+    );
+  };
   return (
     <div
       className="min-h-screen bg-cover bg-center flex items-center justify-center"
@@ -57,7 +75,11 @@ const VerifyOTP = () => {
             </p>
           </div>
 
-          <button className="w-full bg-[#7AC7D9] text-white py-3 rounded-xl text-lg font-semibold mb-6 hover:opacity-90">
+          <button
+            onClick={handleVerify}
+            disabled={isLoading}
+            className="w-full bg-[#7AC7D9] text-white py-3 rounded-xl text-lg font-semibold mb-6 hover:opacity-90"
+          >
             Verify OTP
           </button>
 
