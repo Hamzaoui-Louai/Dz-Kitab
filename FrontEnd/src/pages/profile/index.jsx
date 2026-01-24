@@ -5,7 +5,7 @@ import civilActionImg from "../../assets/Rectangle 4265.png";
 import mockingbirdImg from "../../assets/Rectangle 4266.png";
 import lifeInCourtImg from "../../assets/Rectangle 4267.png";
 import brethrenImg from "../../assets/Rectangle 4268.png";
-
+import { Link } from "react-router-dom";
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("announcements");
   const [isEditingProfile, setIsEditingProfile] = useState(false);
@@ -200,7 +200,7 @@ const Profile = () => {
       {/* Section Onglets */}
       <div className="bg-white p-8">
         <div className="max-w-6xl mx-auto">
-          <div className="flex gap-4 mb-8">
+          <div className="flex justify-center gap-4 mb-8">
             <button
               onClick={() => setActiveTab("announcements")}
               className={`px-6 py-2 rounded-lg font-semibold transition cursor-pointer ${
@@ -245,12 +245,15 @@ const Profile = () => {
 
             {/* Bouton Add Announcement */}
             <div className="flex items-center justify-center">
-              <button className="flex flex-col items-center justify-center w-full h-64 border-4 border-dashed border-gray-300 rounded-lg hover:border-[#3B61EB] transition group cursor-pointer">
+              <Link
+                to="/add_annoucement"
+                className="flex flex-col items-center justify-center w-full h-64 border-4 border-dashed border-gray-300 rounded-lg hover:border-[#3B61EB] transition group cursor-pointer"
+              >
                 <FaPlus className="text-4xl text-gray-400 group-hover:text-[#3B61EB] mb-2" />
                 <span className="text-gray-400 group-hover:text-[#3B61EB] font-semibold text-sm cursor-default">
                   Add announcement
                 </span>
-              </button>
+              </Link>
             </div>
           </div>
         </div>
