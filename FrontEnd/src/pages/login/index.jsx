@@ -8,12 +8,14 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLogin } from "../../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 "),
 });
 
 const Login = () => {
+  const navigate = useNavigate();
   const { mutate: loginUser, isLoading, isError, error } = useLogin();
   const {
     register,
@@ -26,8 +28,19 @@ const Login = () => {
 
   const onSubmit = (data) => {
     loginUser(data, {
-      onSuccess: () => {
-        console.log("Logged in!");
+      onSuccess: (response) => {
+        console.log("✅ Backend response:", response.data);
+
+        localStorage.setItem("token", response.data.token);
+
+        navigate("/announcements");
+      },
+      onError: (error) => {
+        console.error(
+          "❌ Login failed:",
+          error.response?.data?.message || error.message,
+        );
+        alert(error.response?.data?.message || "Login failed");
       },
     });
   };
