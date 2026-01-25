@@ -9,7 +9,7 @@ import {
 
 export const useAllAnnouncements = (index,search) => {
   return useQuery({
-    queryKey: ["allAnnouncements"],
+    queryKey: ["allAnnouncements",index,search],
     queryFn: () => fetchAllAnnouncements(index,search,{}),
   });
 };
