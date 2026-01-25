@@ -7,10 +7,10 @@ import {
   deleteAnnouncement,
 } from "../api/announcementsApi";
 
-export const useAllAnnouncements = () => {
+export const useAllAnnouncements = (index,search) => {
   return useQuery({
-    queryKey: ["allAnnouncements"],
-    queryFn: fetchAllAnnouncements,
+    queryKey: ["allAnnouncements",index,search],
+    queryFn: () => fetchAllAnnouncements(index,search,{}),
   });
 };
 
