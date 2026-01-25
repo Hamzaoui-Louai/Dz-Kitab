@@ -54,7 +54,7 @@ async function createAnnouncement(userId,announcementInfo)
     }
 }
 
-async function readAnnouncements(index,count,filters,search)
+async function readAnnouncements(index=0,count=20,filters,search)
 {
     try{
         /*
