@@ -3,8 +3,6 @@ import users from './usersList.json' with { type: 'json' };
 
 import books from './booksList.json' with { type: 'json' };
 
-import announcements from './announcementsList.json' with { type: 'json' };
-
 
 //prisma
 import prisma from "../prisma/prismaClient.js";
@@ -84,47 +82,6 @@ async function addBook(
     }
 }
 
-async function addAnnouncement(
-    bookISBN,
-    userId,
-    title,
-    author,
-    publisher = null,
-    description = null,
-    publishDate = null,
-    language = null,
-    coverPictureLink = null,
-    state,
-    price,
-    sellerMessage = null
-) 
-{
-    try {
-        const newAnnouncement = await prisma.announcements.create({
-            data: {
-                bookISBN,
-                userId,
-                title,
-                author,
-                publisher,
-                description,
-                publishDate,
-                language,
-                coverPictureLink,
-                state,
-                price,
-                sellerMessage
-            }
-        })
-
-        return newAnnouncement
-    } catch (error) {
-        console.error(error)
-        throw { message: 'an error occurred while creating the announcement' }
-    }
-}
-
-
 async function seedUsersTable(users)
 {
     for(let i=0;i<users.length;i++)
@@ -165,32 +122,10 @@ async function seedBooksTable(users)
     }
 }
 
-async function seedAnnouncementsTable(announcements) {
-    for (let i = 0; i < announcements.length; i++) {
-        await addAnnouncement(
-            announcements[i].bookISBN,
-            announcements[i].userId,
-            announcements[i].title,
-            announcements[i].author,
-            announcements[i].publisher ?? null,
-            announcements[i].description ?? null,
-            announcements[i].publishDate ?? null,
-            announcements[i].language ?? null,
-            announcements[i].coverPictureLink ?? null,
-            announcements[i].state,
-            announcements[i].price,
-            announcements[i].sellerMessage ?? null
-        )
-
-        console.log(`Added announcement n°${i + 1}`)
-    }
-}
-
 async function seedDataBase()
 {
     //await seedUsersTable(users); //already seeded
     //await seedBooksTable(books); //already seeded
-    //await seedAnnouncementsTable(announcements); //already seeded
 }
 
 await seedDataBase();
