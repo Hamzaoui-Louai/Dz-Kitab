@@ -80,3 +80,15 @@ export const deleteAnnouncement = async (announcementId) => {
   );
   return res.data;
 };
+
+export const fetchUserAnnouncements = async (userId) => {
+  const res = await axios.get(
+    `/api/announcement/getUserAnnouncements?userId=${userId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    },
+  );
+  return res.data;
+};
