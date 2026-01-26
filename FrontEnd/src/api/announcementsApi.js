@@ -17,6 +17,17 @@ export const fetchAnnouncementDetails = async (announcementId) => {
   return res.data;
 };
 
+export const fetchBookByISBN = async (isbn) => {
+  const res = await axios.get(
+    "/api/announcement/getBookByISBN",{
+      params:{
+        isbn:isbn
+      }
+    }
+  );
+  return res.data;
+}
+
 export const addAnnouncement = async (announcementData) => {
   const formData = new FormData();
   const token = localStorage.getItem("token");

@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   fetchAllAnnouncements,
   fetchAnnouncementDetails,
+  fetchBookByISBN,
   addAnnouncement,
   editAnnouncement,
   deleteAnnouncement,
@@ -22,6 +23,14 @@ export const useAnnouncementDetails = (announcementId) => {
     enabled: !!announcementId, // only fetch if id exists
   });
 };
+
+export const useGetBookByISBN = (isbn) => { 
+    return useQuery({
+      queryKey: ["getBookByISBN",isbn],
+      queryFn: () => fetchBookByISBN(isbn),
+      enabled: !!isbn,
+    });
+}
 
 export const useAddAnnouncement = () => {
   const queryClient = useQueryClient();
