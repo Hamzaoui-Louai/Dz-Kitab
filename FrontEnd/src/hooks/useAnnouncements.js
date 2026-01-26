@@ -9,10 +9,10 @@ import {
   fetchUserAnnouncements,
 } from "../api/announcementsApi";
 
-export const useAllAnnouncements = () => {
+export const useAllAnnouncements = (search) => {
   return useQuery({
-    queryKey: ["allAnnouncements"],
-    queryFn: fetchAllAnnouncements,
+    queryKey: ["allAnnouncements",search],
+    queryFn: ()=>fetchAllAnnouncements(search),
   });
 };
 

@@ -1,7 +1,9 @@
 import axios from "axios";
 
-export const fetchAllAnnouncements = async () => {
-  const res = await axios.get("/api/announcement/getAllAnnouncements");
+export const fetchAllAnnouncements = async (search) => {
+  const res = await axios.get("/api/announcement/getAllAnnouncements",{params:{
+    search:search
+  }});
   return res.data.announcements;
 };
 
