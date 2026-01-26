@@ -35,7 +35,11 @@ function App() {
               <Route path="helpcenter" element={<HelpCenter />} />
               <Route path="security" element={<Security />} />
               <Route path="announcements" element={<Announcements />} />
-              <Route path="bookdetails" element={<BookDetails />} />
+              <Route
+                path="/bookdetails/:announcementId"
+                element={<BookDetails />}
+              />
+
               <Route path="profile" element={<Profile />} />
               <Route path="add_annoucement" element={<AddAnnouncement />} />
               <Route path="edit_annoucement" element={<EditAnnouncement />} />

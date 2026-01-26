@@ -5,6 +5,8 @@ import civilActionImg from "../../assets/Rectangle 4265.png";
 import mockingbirdImg from "../../assets/Rectangle 4266.png";
 import lifeInCourtImg from "../../assets/Rectangle 4267.png";
 import brethrenImg from "../../assets/Rectangle 4268.png";
+import { useUserAnnouncements } from "../../hooks/useAnnouncements"; // path to your hook
+
 import { Link } from "react-router-dom";
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("announcements");
@@ -14,41 +16,22 @@ const Profile = () => {
     bio: "28 yo from Santa Fe, New Mexico, United States",
     avatar: null,
   });
+  const token = localStorage.getItem("token");
+  console.log(token);
+  // 2. Decode payload
+  const payload = JSON.parse(atob(token.split(".")[1]));
+  const userId = payload.userId; // <-- this is the user ID
+  console.log("Logged-in user ID:", userId);
+
   const [tempData, setTempData] = useState(profileData);
 
   // Données exemple pour les livres
-  const announcements = [
-    {
-      id: 1,
-      title: "Guantanamo Diary",
-      author: "Mohamedou Ould Slahi",
-      image: guantanamoImg,
-    },
-    {
-      id: 2,
-      title: "A Civil Action",
-      author: "Jonathan Herr",
-      image: civilActionImg,
-    },
-    {
-      id: 3,
-      title: "To kill a Mockingbird",
-      author: "Harper Lee",
-      image: mockingbirdImg,
-    },
-    {
-      id: 4,
-      title: "My Life in Court",
-      author: "Louis Nizer",
-      image: lifeInCourtImg,
-    },
-    {
-      id: 5,
-      title: "The Brethren",
-      author: "Bob Woodward & Scott Armstrong",
-      image: brethrenImg,
-    },
-  ];
+  const {
+    data: announcements,
+    isLoading,
+    isError,
+  } = useUserAnnouncements(userId);
+  console.log;
 
   const handleEditProfile = () => {
     setIsEditingProfile(true);
@@ -223,13 +206,15 @@ const Profile = () => {
             </button>
           </div>
 
-          {/* Grille de Livres */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
-            {announcements.map((book) => (
+            {isLoading && <div>Loading your announcements...</div>}
+            {isError && <div>Failed to load your announcements.</div>}
+
+            {announcements?.announcements?.map((book) => (
               <div key={book.id} className="text-center">
                 <div className="bg-gray-200 rounded-lg overflow-hidden mb-3 aspect-auto h-64">
                   <img
-                    src={book.image}
+                    src={book.coverPictureLink || guantanamoImg} // fallback image
                     alt={book.title}
                     className="w-full h-full object-cover"
                   />
@@ -243,7 +228,7 @@ const Profile = () => {
               </div>
             ))}
 
-            {/* Bouton Add Announcement */}
+            {/* Add Announcement Button */}
             <div className="flex items-center justify-center">
               <Link
                 to="/add_annoucement"
