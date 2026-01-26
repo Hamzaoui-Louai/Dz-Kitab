@@ -5,6 +5,7 @@ import {
   addAnnouncement,
   editAnnouncement,
   deleteAnnouncement,
+  fetchUserAnnouncements,
 } from "../api/announcementsApi";
 
 export const useAllAnnouncements = () => {
@@ -64,5 +65,13 @@ export const useDeleteAnnouncement = () => {
     onError: (error) => {
       alert(error.response?.data?.message || "Something went wrong");
     },
+  });
+};
+
+export const useUserAnnouncements = (userId) => {
+  return useQuery({
+    queryKey: ["userAnnouncements", userId], // cache separately for each user
+    queryFn: () => fetchUserAnnouncements(userId),
+    enabled: !!userId, // only fetch if userId exists
   });
 };

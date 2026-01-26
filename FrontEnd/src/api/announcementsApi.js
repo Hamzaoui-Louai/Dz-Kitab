@@ -7,7 +7,12 @@ export const fetchAllAnnouncements = async () => {
 
 export const fetchAnnouncementDetails = async (announcementId) => {
   const res = await axios.get(
-    `/api/announcements/details?announcementId=${announcementId}`,
+    `/api/announcement/getAnnouncementDetails?announcementId=${announcementId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    },
   );
   return res.data;
 };
@@ -62,6 +67,18 @@ export const editAnnouncement = async (announcementData) => {
 export const deleteAnnouncement = async (announcementId) => {
   const res = await axios.delete(
     `/api/announcements/delete?announcementId=${announcementId}`,
+  );
+  return res.data;
+};
+
+export const fetchUserAnnouncements = async (userId) => {
+  const res = await axios.get(
+    `/api/announcement/getUserAnnouncements?userId=${userId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    },
   );
   return res.data;
 };

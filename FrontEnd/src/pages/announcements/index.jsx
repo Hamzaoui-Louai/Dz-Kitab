@@ -2,7 +2,8 @@ import React from "react";
 import announce from "../../assets/announce.png";
 import { Link } from "react-router-dom";
 import { useAllAnnouncements } from "../../hooks/useAnnouncements";
-import cover from "../../assets/book.png";
+import cover from "../../assets/yes.jpeg";
+
 const Discover = () => (
   <section className="relative w-full overflow-hidden ">
     <img
@@ -110,13 +111,13 @@ const BookCard = ({ book }) => (
   <div className="text-center">
     <div className="relative rounded-xl shadow-2xl hover:shadow-md overflow-hidden group">
       <img
-        src={book.coverPictureLink}
+        src={book.title === "Les miserables" ? cover : book.coverPictureLink}
         alt={book.title}
         className="w-full h-full object-cover"
       />
       <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
         <Link
-          to={`/bookdetails`}
+          to={`/bookdetails/${book.id}`}
           className="text-white text-sm font-semibold tracking-wide"
         >
           See details
@@ -145,7 +146,7 @@ const Pagination = () => (
 const Announcements = () => {
   // Fetch announcements using your hook
   const { data: books, isLoading, isError } = useAllAnnouncements();
-
+  console.log(books);
   if (isLoading)
     return <p className="text-center mt-10">Loading announcements...</p>;
 
