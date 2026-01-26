@@ -1,15 +1,19 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { CiLogout } from "react-icons/ci";
 import { CgProfile } from "react-icons/cg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Popup from "./popup";
 import Modal from "../components/modal";
 import { useAnnouncementsStore } from "../stores/useAnnouncementsStore";
+import { useUserPfp } from "../hooks/useUser";
 
 export function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const [isProfileOpen, setIsProfileOpen] = useState(false); // new state
+
+  //pfp
+  const { data, isLoading, isError } = useUserPfp();
 
   //search stuff 
   const [searchBarValue,setSearchBarValue] = useState("");
@@ -102,7 +106,17 @@ export function Header() {
               onClick={() => setIsProfileOpen(true)}
               className="cursor-pointer"
             >
-              <CgProfile size={30} className="rounded-full" />
+              {
+                (data)?
+                <div className="overflow-hidden rounded-full size-8">
+                  <img
+                    src={data?.profilePictureLink}
+                    className="object-cover w-full h-full"
+                  />
+                </div>
+                :
+                <CgProfile size={30} className="rounded-full" />
+              }
             </div>
 
             <div onClick={handleLogout} className="cursor-pointer">

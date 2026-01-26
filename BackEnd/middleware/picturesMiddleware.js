@@ -50,6 +50,7 @@ export function uploadAnnouncementPicturesMiddleware(req, res, next) {
 
     upload(req, res, function (err) {
         if (err) return res.status(400).json({ message: "One or more files are too big or not images." });
+        console.log(req.files)
         next();
     });
 }

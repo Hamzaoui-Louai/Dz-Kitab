@@ -1,24 +1,33 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useUserPfp } from "../../hooks/useUser.js";
+import { CgProfile } from "react-icons/cg";
 
 const Popup = () => {
+  const { data, isLoading, isError } = useUserPfp();
   return (
     <div className="w-[320px] bg-gray-50 rounded-3xl shadow-xl p-6 flex flex-col">
       {/* Header */}
       <div className="flex flex-col items-center gap-3">
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Islam_Slimani_2022.jpg"
-          alt="profile"
-          className="w-20 h-20 rounded-full object-cover"
-        />
-        <h2 className="text-xl font-semibold text-teal-700 border-b-2 border-teal-700 pb-1">
+        {
+          (data)?
+          <div className="overflow-hidden rounded-full size-[76px]">
+            <img
+              src={data?.profilePictureLink}
+              className="object-cover w-full h-full"
+            />
+          </div>
+          :
+          <CgProfile size={76} className="rounded-full" />
+        }
+        <h2 className="pb-1 text-xl font-semibold text-teal-700 border-b-2 border-teal-700">
           Islem Slimani
         </h2>
       </div>
 
       {/* Profile Section */}
       <div className="mt-6">
-        <h3 className="font-bold text-sm mb-3">PROFILE</h3>
+        <h3 className="mb-3 text-sm font-bold">PROFILE</h3>
         <div className="flex flex-col text-sm text-gray-700">
           <Link to="/profile" className="cursor-pointer hover:text-teal-600">
             MY ANNOUNCEMENTS
@@ -33,7 +42,7 @@ const Popup = () => {
 
       {/* Account Section */}
       <div>
-        <h3 className="font-bold text-sm mb-3">ACCOUNT</h3>
+        <h3 className="mb-3 text-sm font-bold">ACCOUNT</h3>
         <div className="flex flex-col text-sm text-gray-700">
           <Link
             to="/personalInfo"
@@ -65,8 +74,8 @@ const Popup = () => {
       </div>
 
       {/* Logout */}
-      <div className="mt-auto pt-6">
-        <button className="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-2 rounded-lg transition">
+      <div className="pt-6 mt-auto">
+        <button className="w-full py-2 font-semibold text-white transition bg-red-500 rounded-lg hover:bg-red-600">
           LOG OUT
         </button>
       </div>

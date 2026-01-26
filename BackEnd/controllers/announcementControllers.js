@@ -864,12 +864,13 @@ export async function getBookByISBN(req,res)
 */
     try{
         const isbn = req?.query?.isbn
-        if(!isIsbnValid(isbn))
+        if(!await isIsbnValid(isbn))
         {
             res.status(400).send({message:'isbn is invalid'})
             return;
         }
         const book = await fetchBook(isbn)
+        console.log(book)
         if(book)
         {
             res.status(200).send({book:book})

@@ -22,10 +22,25 @@ export const fetchAllAnnouncements = async (index,search,filters) => {
 
 export const fetchAnnouncementDetails = async (announcementId) => {
   const res = await axios.get(
-    `/api/announcements/details?announcementId=${announcementId}`,
+    "/api/announcement/getAnnouncementDetails",{
+      params:{
+        announcementId:announcementId
+      }
+    }
   );
   return res.data;
 };
+
+export const fetchBookByISBN = async (isbn) => {
+  const res = await axios.get(
+    "/api/announcement/getBookByISBN",{
+      params:{
+        isbn:isbn
+      }
+    }
+  );
+  return res.data;
+}
 
 export const addAnnouncement = async (announcementData) => {
   const formData = new FormData();
