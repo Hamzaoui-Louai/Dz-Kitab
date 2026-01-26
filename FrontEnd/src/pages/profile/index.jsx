@@ -6,6 +6,10 @@ import mockingbirdImg from "../../assets/Rectangle 4266.png";
 import lifeInCourtImg from "../../assets/Rectangle 4267.png";
 import brethrenImg from "../../assets/Rectangle 4268.png";
 import { Link } from "react-router-dom";
+import { useUserPfp } from "../../hooks/useUser.js";
+import { useUserInfo } from "../../hooks/useUser.js";
+import { CgProfile } from "react-icons/cg";
+
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("announcements");
   const [isEditingProfile, setIsEditingProfile] = useState(false);
@@ -76,12 +80,15 @@ const Profile = () => {
     }
   };
 
+  const { data: pfp } = useUserPfp();
+  const { data } = useUserInfo();
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Section Profil */}
-      <div className="bg-white p-8">
+      <div className="p-8 bg-white">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold mb-8 cursor-default">My Profile</h2>
+          <h2 className="mb-8 text-3xl font-bold cursor-default">My Profile</h2>
 
           <div className="flex items-start justify-between">
             {/* Infos Utilisateur */}
@@ -89,22 +96,22 @@ const Profile = () => {
               {/* Avatar */}
               {isEditingProfile ? (
                 <div className="relative">
-                  <label className="w-32 h-32 rounded-full bg-gray-300 flex-shrink-0 flex items-center justify-center cursor-pointer overflow-hidden group">
-                    {tempData.avatar ? (
+                  <label className="flex items-center justify-center flex-shrink-0 w-32 h-32 overflow-hidden bg-gray-300 rounded-full cursor-pointer group">
+                    {/*tempData.avatar ? (
                       <img
                         src={tempData.avatar}
                         alt="Avatar"
-                        className="w-full h-full object-cover"
+                        className="object-cover w-full h-full"
                       />
                     ) : profileData.avatar ? (
                       <img
                         src={profileData.avatar}
                         alt="Avatar"
-                        className="w-full h-full object-cover"
+                        className="object-cover w-full h-full"
                       />
                     ) : (
                       <span className="text-gray-500">Upload</span>
-                    )}
+                    )*/}
                     <input
                       type="file"
                       accept="image/*"
@@ -114,23 +121,34 @@ const Profile = () => {
                   </label>
                 </div>
               ) : (
-                <div className="w-32 h-32 rounded-full bg-gray-300 flex-shrink-0 flex items-center justify-center overflow-hidden">
-                  {profileData.avatar ? (
+                <div className="flex items-center justify-center flex-shrink-0 w-32 h-32 overflow-hidden bg-gray-300 rounded-full">
+                  {/*profileData.avatar ? (
                     <img
                       src={profileData.avatar}
                       alt="Avatar"
-                      className="w-full h-full object-cover"
+                      className="object-cover w-full h-full"
                     />
                   ) : (
                     <span className="text-gray-500">No image</span>
-                  )}
+                  )*/}
+                  {
+                    (pfp)?
+                    <div className="overflow-hidden rounded-full size-32">
+                      <img
+                        src={pfp?.profilePictureLink}
+                        className="object-cover w-full h-full"
+                      />
+                    </div>
+                    :
+                    <CgProfile size={128} className="rounded-full" />
+                  }
                 </div>
               )}
 
               {/* Détails */}
               {isEditingProfile ? (
-                <div className="pt-2 flex-1">
-                  <div className="text-2xl font-bold mb-3 cursor-default">
+                <div className="flex-1 pt-2">
+                  <div className="mb-3 text-2xl font-bold cursor-default">
                     {profileData.name}
                   </div>
                   <textarea
@@ -138,18 +156,18 @@ const Profile = () => {
                     onChange={(e) =>
                       setTempData({ ...tempData, bio: e.target.value })
                     }
-                    className="text-gray-600 text-sm w-full p-2 outline-none border border-gray-300 rounded resize-none"
+                    className="w-full p-2 text-sm text-gray-600 border border-gray-300 rounded outline-none resize-none"
                     placeholder="Write your bio"
                     rows="3"
                   />
                 </div>
               ) : (
                 <div className="pt-2">
-                  <h3 className="text-2xl font-bold mb-1 cursor-default">
-                    {profileData.name}
+                  <h3 className="mb-1 text-2xl font-bold cursor-default">
+                    {data?.fullName}
                   </h3>
-                  <p className="text-gray-600 text-sm cursor-default">
-                    {profileData.bio}
+                  <p className="text-sm text-gray-600 cursor-default">
+                    {data?.bio}
                   </p>
                 </div>
               )}
@@ -179,7 +197,7 @@ const Profile = () => {
                   </button>
                   <button
                     onClick={handleCancelEdit}
-                    className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded-lg transition flex-1 cursor-pointer"
+                    className="flex-1 px-4 py-2 font-bold text-white transition bg-gray-400 rounded-lg cursor-pointer hover:bg-gray-500"
                   >
                     Cancel
                   </button>
@@ -198,7 +216,7 @@ const Profile = () => {
       </div>
 
       {/* Section Onglets */}
-      <div className="bg-white p-8">
+      <div className="p-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="flex justify-center gap-4 mb-8">
             <button
@@ -224,20 +242,20 @@ const Profile = () => {
           </div>
 
           {/* Grille de Livres */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
             {announcements.map((book) => (
               <div key={book.id} className="text-center">
-                <div className="bg-gray-200 rounded-lg overflow-hidden mb-3 aspect-auto h-64">
+                <div className="h-64 mb-3 overflow-hidden bg-gray-200 rounded-lg aspect-auto">
                   <img
                     src={book.image}
                     alt={book.title}
-                    className="w-full h-full object-cover"
+                    className="object-cover w-full h-full"
                   />
                 </div>
-                <h4 className="font-semibold text-sm mb-1 line-clamp-2 cursor-default">
+                <h4 className="mb-1 text-sm font-semibold cursor-default line-clamp-2">
                   {book.title}
                 </h4>
-                <p className="text-gray-600 text-xs cursor-default">
+                <p className="text-xs text-gray-600 cursor-default">
                   By {book.author}
                 </p>
               </div>

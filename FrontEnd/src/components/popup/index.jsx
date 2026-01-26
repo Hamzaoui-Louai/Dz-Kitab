@@ -1,10 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { useUserPfp } from "../../hooks/useUser.js";
+import { useUserPfp , useUserInfo } from "../../hooks/useUser.js";
 import { CgProfile } from "react-icons/cg";
 
 const Popup = () => {
-  const { data, isLoading, isError } = useUserPfp();
+  const { data } = useUserPfp();
+  const { data: user } = useUserInfo();
   return (
     <div className="w-[320px] bg-gray-50 rounded-3xl shadow-xl p-6 flex flex-col">
       {/* Header */}
@@ -21,7 +22,7 @@ const Popup = () => {
           <CgProfile size={76} className="rounded-full" />
         }
         <h2 className="pb-1 text-xl font-semibold text-teal-700 border-b-2 border-teal-700">
-          Islem Slimani
+          {user?.fullName}
         </h2>
       </div>
 
