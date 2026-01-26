@@ -2,15 +2,17 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   fetchAllAnnouncements,
   fetchAnnouncementDetails,
+  fetchBookByISBN,
   addAnnouncement,
   editAnnouncement,
   deleteAnnouncement,
+  fetchUserAnnouncements,
 } from "../api/announcementsApi";
 
-export const useAllAnnouncements = () => {
+export const useAllAnnouncements = (search) => {
   return useQuery({
-    queryKey: ["allAnnouncements"],
-    queryFn: fetchAllAnnouncements,
+    queryKey: ["allAnnouncements",search],
+    queryFn: ()=>fetchAllAnnouncements(search),
   });
 };
 
@@ -21,6 +23,14 @@ export const useAnnouncementDetails = (announcementId) => {
     enabled: !!announcementId, // only fetch if id exists
   });
 };
+
+export const useGetBookByISBN = (isbn) => { 
+    return useQuery({
+      queryKey: ["getBookByISBN",isbn],
+      queryFn: () => fetchBookByISBN(isbn),
+      enabled: !!isbn,
+    });
+}
 
 export const useAddAnnouncement = () => {
   const queryClient = useQueryClient();
@@ -64,5 +74,13 @@ export const useDeleteAnnouncement = () => {
     onError: (error) => {
       alert(error.response?.data?.message || "Something went wrong");
     },
+  });
+};
+
+export const useUserAnnouncements = (userId) => {
+  return useQuery({
+    queryKey: ["userAnnouncements", userId], // cache separately for each user
+    queryFn: () => fetchUserAnnouncements(userId),
+    enabled: !!userId, // only fetch if userId exists
   });
 };

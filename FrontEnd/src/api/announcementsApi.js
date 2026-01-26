@@ -1,16 +1,34 @@
 import axios from "axios";
 
-export const fetchAllAnnouncements = async () => {
-  const res = await axios.get("/api/announcement/getAllAnnouncements");
+export const fetchAllAnnouncements = async (search) => {
+  const res = await axios.get("/api/announcement/getAllAnnouncements",{params:{
+    search:search
+  }});
   return res.data.announcements;
 };
 
 export const fetchAnnouncementDetails = async (announcementId) => {
   const res = await axios.get(
-    `/api/announcements/details?announcementId=${announcementId}`,
+    `/api/announcement/getAnnouncementDetails?announcementId=${announcementId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    },
   );
   return res.data;
 };
+
+export const fetchBookByISBN = async (isbn) => {
+  const res = await axios.get(
+    "/api/announcement/getBookByISBN",{
+      params:{
+        isbn:isbn
+      }
+    }
+  );
+  return res.data;
+}
 
 export const addAnnouncement = async (announcementData) => {
   const formData = new FormData();
@@ -62,6 +80,18 @@ export const editAnnouncement = async (announcementData) => {
 export const deleteAnnouncement = async (announcementId) => {
   const res = await axios.delete(
     `/api/announcements/delete?announcementId=${announcementId}`,
+  );
+  return res.data;
+};
+
+export const fetchUserAnnouncements = async (userId) => {
+  const res = await axios.get(
+    `/api/announcement/getUserAnnouncements?userId=${userId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    },
   );
   return res.data;
 };

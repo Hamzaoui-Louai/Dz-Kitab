@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useAddAnnouncement } from "../../hooks/useAnnouncements";
+import React, { useEffect, useState } from "react";
+import { useAddAnnouncement , useGetBookByISBN } from "../../hooks/useAnnouncements";
 
 const AddAnnouncement = () => {
   const [bookISBN, setBookISBN] = useState("");
@@ -13,11 +13,26 @@ const AddAnnouncement = () => {
   const [state, setState] = useState(1); // book condition
   const [price, setPrice] = useState("");
   const [cover, setCover] = useState(null);
+  const [coverPictureLink, setCoverPictureLink] = useState('')
   const [coverPreview, setCoverPreview] = useState(null);
   const [additionalPhotos, setAdditionalPhotos] = useState([]);
   const [isDragging, setIsDragging] = useState(false);
 
   const { mutate: addAnnouncement, isLoading } = useAddAnnouncement();
+
+  const { data, isLoading: bookInfoIsLoading, isError: bookInfoIsError } = useGetBookByISBN(bookISBN);
+
+  useEffect(()=>{
+    if(data)
+    {
+      setTitle(data?.book?.title);
+      setAuthor(data?.book?.author);
+      setPublisher(data?.book?.publisher)
+      setLanguage(data?.book?.language)
+      setPublishDate(data?.book?.title)
+      setCoverPictureLink(data?.book?.coverPictureLink)
+    }
+  },[data])
 
   const handleCoverChange = (e) => {
     const file = e.target.files[0];
@@ -82,73 +97,76 @@ const AddAnnouncement = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-10">
-      <div className="max-w-4xl mx-auto px-4">
-        <h1 className="text-3xl font-bold text-center mb-6">
+    <div className="min-h-screen py-10 bg-gray-50">
+      <div className="max-w-4xl px-4 mx-auto">
+        <h1 className="mb-6 text-3xl font-bold text-center">
           Add Book Announcement
         </h1>
-        <p className="text-center text-gray-600 mb-8">
+        <p className="mb-8 text-center text-gray-600">
           Share your used book with our community of readers
         </p>
 
         <form className="space-y-8" onSubmit={handleSubmit}>
           {/* Book Information */}
-          <section className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold mb-1">Book Information</h2>
-            <p className="text-gray-500 text-sm mb-4">
+          <section className="p-6 bg-white rounded-lg shadow">
+            <h2 className="mb-1 text-xl font-semibold">Book Information</h2>
+            <p className="mb-4 text-sm text-gray-500">
               Basic details about the book you're selling
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="col-span-1 md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block mb-1 text-sm font-medium text-gray-700">
                   ISBN *
                 </label>
                 <input
-                  className="w-full border rounded-lg p-3"
+                  className="w-full p-3 border rounded-lg"
                   value={bookISBN}
                   onChange={(e) => setBookISBN(e.target.value)}
                 />
               </div>
 
               <div className="col-span-1 md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block mb-1 text-sm font-medium text-gray-700">
                   Book name *
                 </label>
                 <input
-                  className="w-full border rounded-lg p-3"
+                  className="w-full p-3 border rounded-lg"
                   value={title}
+                  placeholder={(bookInfoIsLoading)?"loading book name":(bookInfoIsError)?"an error happend trying to get the book name":""}
                   onChange={(e) => setTitle(e.target.value)}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block mb-1 text-sm font-medium text-gray-700">
                   Author *
                 </label>
                 <input
-                  className="w-full border rounded-lg p-3"
+                  className="w-full p-3 border rounded-lg"
                   value={author}
+                  placeholder={(bookInfoIsLoading)?"loading book author":(bookInfoIsError)?"an error happend trying to get the book author":""}
                   onChange={(e) => setAuthor(e.target.value)}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block mb-1 text-sm font-medium text-gray-700">
                   Publisher name
                 </label>
                 <input
-                  className="w-full border rounded-lg p-3"
+                  className="w-full p-3 border rounded-lg"
                   value={publisher}
+                  placeholder={(bookInfoIsLoading)?"loading book publisher":(bookInfoIsError)?"an error happend trying to get the book publisher":""}
                   onChange={(e) => setPublisher(e.target.value)}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block mb-1 text-sm font-medium text-gray-700">
                   Language
                 </label>
                 <select
-                  className="w-full border rounded-lg p-3 bg-white"
+                  className="w-full p-3 bg-white border rounded-lg"
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
                 >
@@ -161,24 +179,25 @@ const AddAnnouncement = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block mb-1 text-sm font-medium text-gray-700">
                   Publication date
                 </label>
                 <input
                   type="text"
-                  className="w-full border rounded-lg p-3"
+                  className="w-full p-3 border rounded-lg"
                   value={publishDate}
+                  placeholder={(bookInfoIsLoading)?"loading book publish date":(bookInfoIsError)?"an error happend trying to get the book publish date":""}
                   onChange={(e) => setPublishDate(e.target.value)}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block mb-1 text-sm font-medium text-gray-700">
                   Price *
                 </label>
                 <input
                   type="number"
-                  className="w-full border rounded-lg p-3"
+                  className="w-full p-3 border rounded-lg"
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                 />
@@ -187,9 +206,9 @@ const AddAnnouncement = () => {
           </section>
 
           {/* Book Cover */}
-          <section className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold mb-1">Book Cover *</h2>
-            <p className="text-gray-500 text-sm mb-4">
+          <section className="p-6 bg-white rounded-lg shadow">
+            <h2 className="mb-1 text-xl font-semibold">Book Cover *</h2>
+            <p className="mb-4 text-sm text-gray-500">
               Upload a clear image of your book cover
             </p>
 
@@ -199,9 +218,17 @@ const AddAnnouncement = () => {
                   <img
                     src={coverPreview}
                     alt="cover"
-                    className="w-full h-full object-cover rounded-lg"
+                    className="object-cover w-full h-full rounded-lg"
                   />
-                ) : (
+                ) : 
+                  coverPictureLink ?
+                  <img
+                    src={coverPictureLink}
+                    alt="cover"
+                    className="object-cover w-full h-full rounded-lg"
+                  />
+                  :
+                (
                   <div className="text-gray-400 group-hover:text-[#3B61EB]">
                     Upload cover
                   </div>
@@ -218,15 +245,15 @@ const AddAnnouncement = () => {
           </section>
 
           {/* Description */}
-          <section className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold mb-1">Description</h2>
-            <p className="text-gray-500 text-sm mb-4">
+          <section className="p-6 bg-white rounded-lg shadow">
+            <h2 className="mb-1 text-xl font-semibold">Description</h2>
+            <p className="mb-4 text-sm text-gray-500">
               Tell buyers about the book's condition and contents
             </p>
 
             <div className="space-y-4">
               <textarea
-                className="w-full border rounded-lg p-3 h-28"
+                className="w-full p-3 border rounded-lg h-28"
                 placeholder="Describe the book condition, any highlights or special notes..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -236,7 +263,7 @@ const AddAnnouncement = () => {
                 Personal Message to Buyers
               </label>
               <textarea
-                className="w-full border rounded-lg p-3 h-24"
+                className="w-full h-24 p-3 border rounded-lg"
                 placeholder="Add a personal message for potential buyers..."
                 value={sellerMessage}
                 onChange={(e) => setSellerMessage(e.target.value)}
@@ -245,9 +272,9 @@ const AddAnnouncement = () => {
           </section>
 
           {/* Additional Photos */}
-          <section className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold mb-1">Additional Photos</h2>
-            <p className="text-gray-500 text-sm mb-4">
+          <section className="p-6 bg-white rounded-lg shadow">
+            <h2 className="mb-1 text-xl font-semibold">Additional Photos</h2>
+            <p className="mb-4 text-sm text-gray-500">
               Upload more photos to showcase the book from different angles
             </p>
 
@@ -293,7 +320,7 @@ const AddAnnouncement = () => {
                       <img
                         src={URL.createObjectURL(p)}
                         alt={`photo-${i}`}
-                        className="w-full h-24 object-cover rounded"
+                        className="object-cover w-full h-24 rounded"
                       />
                       <button
                         type="button"
@@ -303,7 +330,7 @@ const AddAnnouncement = () => {
                             cur.filter((_, idx) => idx !== i),
                           );
                         }}
-                        className="absolute -top-2 -right-2 bg-white rounded-full p-1 shadow cursor-pointer"
+                        className="absolute p-1 bg-white rounded-full shadow cursor-pointer -top-2 -right-2"
                       >
                         ×
                       </button>
@@ -318,7 +345,7 @@ const AddAnnouncement = () => {
                   <div className="font-semibold group-hover:text-[#3B61EB]">
                     Add more photos
                   </div>
-                  <div className="text-sm mt-1">
+                  <div className="mt-1 text-sm">
                     Click to upload or drag and drop
                   </div>
                 </div>

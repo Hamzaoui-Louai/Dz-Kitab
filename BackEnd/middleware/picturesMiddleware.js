@@ -71,3 +71,4 @@ export function uploadAnnouncementPicturesMiddleware(req, res, next) {
     next();
   });
 }
+
