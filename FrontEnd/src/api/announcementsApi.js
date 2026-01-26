@@ -1,32 +1,18 @@
 import axios from "axios";
 
-export const fetchAllAnnouncements = async (index,search,filters) => {
-  const res = await axios.get("/api/announcement/getAllAnnouncements",
-    {
-      params:
-      {
-        index:index,
-        search:search,
-        count:20/*,
-        publishDateMin: filters?.publishDateMin,
-        publishDateMax: filters?.publishDateMax,
-        priceMin: filters?.priceMin,
-        priceMax: filters?.priceMax,
-        language: filters?.language,
-        state: filters?.state*/
-      }
-    }
-  );
+export const fetchAllAnnouncements = async () => {
+  const res = await axios.get("/api/announcement/getAllAnnouncements");
   return res.data.announcements;
 };
 
 export const fetchAnnouncementDetails = async (announcementId) => {
   const res = await axios.get(
-    "/api/announcement/getAnnouncementDetails",{
-      params:{
-        announcementId:announcementId
-      }
-    }
+    `/api/announcement/getAnnouncementDetails?announcementId=${announcementId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    },
   );
   return res.data;
 };
@@ -92,6 +78,18 @@ export const editAnnouncement = async (announcementData) => {
 export const deleteAnnouncement = async (announcementId) => {
   const res = await axios.delete(
     `/api/announcements/delete?announcementId=${announcementId}`,
+  );
+  return res.data;
+};
+
+export const fetchUserAnnouncements = async (userId) => {
+  const res = await axios.get(
+    `/api/announcement/getUserAnnouncements?userId=${userId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    },
   );
   return res.data;
 };

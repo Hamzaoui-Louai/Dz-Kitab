@@ -54,7 +54,11 @@ const AddAnnouncement = () => {
       alert("Please fill in all required fields and upload cover image.");
       return;
     }
-
+    const formData = new FormData();
+    formData.append("announcementPictures", cover); // cover
+    additionalPhotos.forEach((photo) =>
+      formData.append("announcementPictures", photo),
+    );
     const announcementData = {
       bookISBN,
       title,

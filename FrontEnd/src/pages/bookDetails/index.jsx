@@ -2,14 +2,20 @@ import React, { useState } from "react";
 import cover from "../../assets/book.png";
 import { usePurchaseRequest } from "../../hooks/usePurchaseRequest";
 import { Link } from "react-router-dom";
-const BookDetails = ({ announcementId }) => {
+import { useParams } from "react-router-dom";
+import { useAnnouncementDetails } from "../../hooks/useAnnouncements";
+
+const BookDetails = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
-
+  const { announcementId } = useParams();
   const purchaseMutation = usePurchaseRequest();
+  const { data, isLoading, isError } = useAnnouncementDetails(announcementId);
 
+  const announcementDetails = data?.announcementDetails;
+  const announcementPictures = data?.announcementPictures;
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
@@ -32,6 +38,17 @@ const BookDetails = ({ announcementId }) => {
       },
     );
   };
+  if (isLoading) {
+    return <div className="p-10 text-center">Loading...</div>;
+  }
+
+  if (isError) {
+    return (
+      <div className="p-10 text-center text-red-500">
+        Failed to load announcement
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen mx-20 px-6 py-8">
@@ -42,29 +59,39 @@ const BookDetails = ({ announcementId }) => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <img
-          src={cover}
-          alt="Guantanamo Diary"
+          src={announcementDetails?.coverPictureLink || cover}
+          alt={announcementDetails?.title}
           className="rounded-xl shadow-xl w-52"
         />
 
         <div className="md:col-span-2">
           <div className="flex justify-between">
             <div>
-              <h1 className="text-3xl font-bold mb-1">Guantanamo diary</h1>
-              <p className="text-gray-600 mb-4">By Mohamedou Ould Slahi</p>
+              <h1 className="text-3xl font-bold mb-1">
+                {announcementDetails?.title}
+              </h1>
+
+              <p className="text-gray-600 mb-4">
+                By {announcementDetails?.author}
+              </p>
             </div>
             <div className="flex gap-4">
               <div className="bg-[#67A3F3] text-white rounded-xl p-4 text-center shadow">
-                <p className="text-sm">Price</p>
-                <p className="text-xl font-bold">950 DA</p>
+                <p className="text-xl font-bold">
+                  {announcementDetails?.price} DA
+                </p>
               </div>
               <div className="bg-[#67A3F3] text-white rounded-xl p-4 text-center shadow">
-                <p className="text-sm">State</p>
-                <p className="text-xl font-bold">8 / 10</p>
+                <p className="text-xl font-bold">
+                  {announcementDetails?.state} / 10
+                </p>
               </div>
             </div>
           </div>
-          <h2 className="font-semibold mb-2">Description</h2>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            {announcementDetails?.description}
+          </p>
+
           <p className="text-sm text-gray-700 leading-relaxed">
             Guantánamo Diary is the powerful firsthand memoir of Mohamedou Ould
             Slahi, a Mauritanian man who was imprisoned for years in the U.S.
@@ -81,8 +108,7 @@ const BookDetails = ({ announcementId }) => {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-42 m-20">
         <div className="bg-[#67A3F3] text-white rounded-xl p-4 text-center shadow">
-          <p className="text-sm">Language</p>
-          <p className="text-xl font-bold">English</p>
+          <p className="text-xl font-bold">{announcementDetails?.language}</p>
         </div>
 
         <div className="bg-[#67A3F3] text-white rounded-xl p-4 text-center shadow">
@@ -91,19 +117,18 @@ const BookDetails = ({ announcementId }) => {
         </div>
 
         <div className="bg-[#67A3F3] text-white rounded-xl p-4 text-center shadow">
-          <p className="text-sm">Date</p>
-          <p className="text-xl font-bold">2015</p>
+          <p className="text-xl font-bold">
+            {announcementDetails?.publishDate?.slice(0, 10)}
+          </p>
         </div>
       </div>
       <h2 className="m-20 mb-4 font-bold text-lg">More photos of the Book</h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-20 mx-20">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="rounded-xl overflow-hidden ">
-            <img src={cover} alt="Book" className="w-64 h-64 object-cover" />
-          </div>
-        ))}
-      </div>
+      {announcementPictures?.map((pic, i) => (
+        <div key={i} className="rounded-xl overflow-hidden">
+          <img src={pic} alt="Book" className="w-64 h-64 object-cover" />
+        </div>
+      ))}
 
       <div className="mx-40 my-20 rounded-xl p-6 items-start gap-4">
         <h2 className="text-3xl font-bold mb-1">Seller Details</h2>

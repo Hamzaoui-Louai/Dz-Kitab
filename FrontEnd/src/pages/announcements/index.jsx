@@ -2,21 +2,21 @@ import React from "react";
 import announce from "../../assets/announce.png";
 import { Link } from "react-router-dom";
 import { useAllAnnouncements } from "../../hooks/useAnnouncements";
-import { useAnnouncementsStore } from "../../stores/useAnnouncementsStore";
-import cover from "../../assets/book.png";
+import cover from "../../assets/yes.jpeg";
+
 const Discover = () => (
   <section className="relative w-full overflow-hidden ">
     <img
       src={announce}
       alt="Announcement"
-      className="absolute inset-0 object-cover w-full h-full"
+      className="absolute inset-0 w-full h-full object-cover"
     />
-    <div className="relative z-10 flex items-center h-full px-20 py-8">
-      <div className="text-white ">
-        <h1 className="text-xl font-bold leading-tight md:text-3xl">
+    <div className="px-20 py-8 relative z-10 h-full flex items-center">
+      <div className=" text-white">
+        <h1 className="text-xl md:text-3xl font-bold leading-tight">
           Discover Your Next Great Read
         </h1>
-        <p className="max-w-xl mt-4 text-sm text-gray-200 md:text-base">
+        <p className="mt-4 max-w-xl text-sm md:text-base text-gray-200">
           Explore thousands of carefully curated books across all genres. From
           timeless classics to contemporary bestsellers, find your inspiration.
         </p>
@@ -31,12 +31,12 @@ const Filters = () => {
   const [openHistory, setOpenHistory] = React.useState(false);
 
   return (
-    <aside className="p-5 shadow-sm rounded-2xl h-fit">
-      <h3 className="mb-4 text-lg font-semibold">Filter Options</h3>
+    <aside className="rounded-2xl shadow-sm p-5 h-fit">
+      <h3 className="text-lg font-semibold mb-4">Filter Options</h3>
       <div className="mb-4">
         <button
           onClick={() => setOpenCategory(!openCategory)}
-          className="flex items-center justify-between w-full font-medium text-gray-700"
+          className="w-full flex items-center justify-between font-medium text-gray-700"
         >
           Category
           <span
@@ -70,7 +70,7 @@ const Filters = () => {
       <div className="mb-4">
         <button
           onClick={() => setOpenBest(!openBest)}
-          className="flex items-center justify-between w-full font-medium text-gray-700"
+          className="w-full flex items-center justify-between font-medium text-gray-700"
         >
           Best Sellers
           <span
@@ -88,7 +88,7 @@ const Filters = () => {
       <div>
         <button
           onClick={() => setOpenHistory(!openHistory)}
-          className="flex items-center justify-between w-full font-medium text-gray-700"
+          className="w-full flex items-center justify-between font-medium text-gray-700"
         >
           History
           <span
@@ -109,43 +109,34 @@ const Filters = () => {
 
 const BookCard = ({ book }) => (
   <div className="text-center">
-    <div className="relative overflow-hidden shadow-2xl rounded-xl hover:shadow-md group">
-      {
-        (book.coverPictureLink)?
-        <img
-        src={book.coverPictureLink}
+    <div className="relative rounded-xl shadow-2xl hover:shadow-md overflow-hidden group">
+      <img
+        src={book.title === "Les miserables" ? cover : book.coverPictureLink}
         alt={book.title}
-        className="object-cover w-full h-full"
-        />
-        :
-        <div className="w-full bg-gray-500 h-67 p-2.5 flex flex-row justify-center items-center">
-          <h1 className="text-[16px] font-bold text-gray-900">
-            this announcement doesn't provide a cover picture for the book
-          </h1>
-        </div>
-      }
-      <div className="absolute inset-0 flex items-center justify-center transition-opacity duration-300 opacity-0 bg-black/60 group-hover:opacity-100">
+        className="w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
         <Link
-          to={`/bookdetails`}
-          className="text-sm font-semibold tracking-wide text-white"
+          to={`/bookdetails/${book.id}`}
+          className="text-white text-sm font-semibold tracking-wide"
         >
           See details
         </Link>
       </div>
     </div>
-    <h3 className="mt-3 text-sm font-semibold truncate">{book.title}</h3>
+    <h3 className="mt-3 font-semibold text-sm truncate">{book.title}</h3>
     <p className="text-xs">{book.author}</p>
     <p className="mt-1 text-sm font-medium">{book.price} DA</p>
   </div>
 );
 
 const Pagination = () => (
-  <div className="flex items-center justify-center gap-3 mt-10">
+  <div className="mt-10 flex justify-center items-center gap-3">
     <button className="text-gray-400 hover:text-blue-600">&lt;</button>
-    <button className="font-medium text-white bg-blue-600 rounded-full w-9 h-9">
+    <button className="w-9 h-9 rounded-full bg-blue-600 text-white font-medium">
       1
     </button>
-    <button className="text-gray-700 bg-gray-200 rounded-full w-9 h-9 hover:bg-blue-100">
+    <button className="w-9 h-9 rounded-full bg-gray-200 text-gray-700 hover:bg-blue-100">
       2
     </button>
     <button className="text-gray-400 hover:text-blue-600">&gt;</button>
@@ -153,37 +144,35 @@ const Pagination = () => (
 );
 
 const Announcements = () => {
-  const search = useAnnouncementsStore((s) => s.search);
-
   // Fetch announcements using your hook
-  const { data: books, isLoading, isError } = useAllAnnouncements(0,search);
-
+  const { data: books, isLoading, isError } = useAllAnnouncements();
+  console.log(books);
   if (isLoading)
-    return <p className="mt-10 text-center">Loading announcements...</p>;
+    return <p className="text-center mt-10">Loading announcements...</p>;
 
   if (isError)
     return (
-      <p className="mt-10 text-center text-red-500">
+      <p className="text-center mt-10 text-red-500">
         Failed to load announcements.
       </p>
     );
 
   if (!books?.length)
-    return <p className="mt-10 text-center">No announcements found.</p>;
+    return <p className="text-center mt-10">No announcements found.</p>;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-gray-50 min-h-screen">
       <Discover />
 
-      <div className="px-4 mx-auto mt-6 text-sm text-gray-500 max-w-7xl">
+      <div className="max-w-7xl mx-auto px-4 mt-6 text-sm text-gray-500">
         <span className="text-blue-600">Home</span> / Books / Novels
       </div>
 
-      <div className="grid grid-cols-1 gap-8 px-4 py-8 mx-auto max-w-7xl md:grid-cols-4">
+      <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-4 gap-8">
         <Filters />
 
         <main className="md:col-span-3">
-          <h2 className="mb-6 text-4xl font-semibold">Novels</h2>
+          <h2 className="text-4xl font-semibold mb-6">Novels</h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-20 gap-y-10">
             {books.map((book) => (
