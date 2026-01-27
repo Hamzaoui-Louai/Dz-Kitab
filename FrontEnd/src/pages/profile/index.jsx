@@ -5,7 +5,8 @@ import civilActionImg from "../../assets/Rectangle 4265.png";
 import mockingbirdImg from "../../assets/Rectangle 4266.png";
 import lifeInCourtImg from "../../assets/Rectangle 4267.png";
 import brethrenImg from "../../assets/Rectangle 4268.png";
-import { useUserAnnouncements } from "../../hooks/useAnnouncements"; // path to your hook
+import { useUserAnnouncements } from "../../hooks/useAnnouncements";
+import cover from '../../assets/yes.jpeg' // path to your hook
 
 import { Link } from "react-router-dom";
 import { useUserPfp } from "../../hooks/useUser.js";
@@ -224,7 +225,7 @@ const Profile = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
             {isLoading && <div>Loading your announcements...</div>}
             {isError && <div>Failed to load your announcements.</div>}
 
@@ -232,7 +233,7 @@ const Profile = () => {
               <div key={book.id} className="text-center">
                 <div className="h-64 mb-3 overflow-hidden bg-gray-200 rounded-lg aspect-auto">
                   <img
-                    src={book.coverPictureLink || guantanamoImg} // fallback image
+                    src={book.coverPictureLink || cover} // fallback image
                     alt={book.title}
                     className="object-cover w-full h-full"
                   />
