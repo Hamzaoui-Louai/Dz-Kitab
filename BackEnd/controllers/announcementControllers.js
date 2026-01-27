@@ -127,6 +127,7 @@ async function readAnnouncements(index=0,count=20,filters,search)
           { id: 'desc' } // fallback order
         ],
         select: {
+            id: true,
             title: true,
             author: true,
             price: true,
